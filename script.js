@@ -208,10 +208,14 @@ async function boot() {
     );
   }
   initMotion();
+  initTavern();
 }
 
 function initMotion() {
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || reduce) return;
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || reduce) {
+    $('#tavern').classList.add('static');
+    return;
+  }
   gsap.registerPlugin(ScrollTrigger);
 
   // Heavier, draggy scroll (low lerp = the page catches up slowly, like Kim Gordon's site)
@@ -293,4 +297,64 @@ function initMotion() {
   });
 }
 
+// Tavern opening: the room lights up as you scroll, then the page moves into the story
+function initTavern() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  const tl = gsap.timeline({
+    scrollTrigger: { trigger: '#tavern', start: 'top top', end: 'bottom bottom', scrub: 1 }
+  });
+  tl.to('.tv-dark', { opacity: 0, duration: 2, ease: 'none' }, 0)
+    .to('.tv-lamp', { opacity: 1, duration: 1, stagger: 0.8, ease: 'power1.out' }, 0.4)
+    .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.6)
+    .to('.tv-wall', { yPercent: -4, ease: 'none', duration: 4 }, 0)
+    .to('.tv-shelves', { yPercent: -8, ease: 'none', duration: 4 }, 0)
+    .to('.tv-counter', { yPercent: 6, ease: 'none', duration: 4 }, 0);
+}
+
+// Embers: a few dozen warm specks drifting upward, colour read from the temperature theme
+function startEmbers() {
+  const cv = $('#embers');
+  if (!cv || reduce) return;
+  const ctx = cv.getContext('2d');
+  let w, h, dpr;
+  const size = () => {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cv.clientWidth; h = cv.clientHeight;
+    cv.width = w * dpr; cv.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  size();
+  addEventListener('resize', size);
+  const count = Math.min(60, Math.round(w * h / 26000));
+  const make = (y) => ({
+    x: Math.random() * w,
+    y: y ?? h + Math.random() * 40,
+    r: 0.6 + Math.random() * 1.8,
+    vy: 0.12 + Math.random() * 0.35,
+    vx: (Math.random() - 0.5) * 0.15,
+    p: Math.random() * Math.PI * 2,
+    a: 0.25 + Math.random() * 0.5
+  });
+  const dots = Array.from({ length: count }, () => make(Math.random() * h));
+  const frame = () => {
+    const col = getComputedStyle(document.documentElement).getPropertyValue('--a').trim() || '#d4a359';
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = col;
+    for (const d of dots) {
+      d.p += 0.01;
+      d.y -= d.vy;
+      d.x += d.vx + Math.sin(d.p) * 0.12;
+      if (d.y < -10) Object.assign(d, make());
+      ctx.globalAlpha = d.a * (0.6 + 0.4 * Math.sin(d.p * 2));
+      ctx.beginPath();
+      ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+
+startEmbers();
 boot();
