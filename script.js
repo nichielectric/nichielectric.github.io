@@ -73,8 +73,8 @@ if (reduce) {
 // ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
 $$('.seq-item').forEach(item => {
   item.style.marginLeft = (Math.random() * 46).toFixed(1) + '%';
-  item.style.marginTop = (6 + Math.random() * 8).toFixed(1) + 'vh';
-  item.style.marginBottom = (8 + Math.random() * 10).toFixed(1) + 'vh';
+  item.style.marginTop = (1 + Math.random() * 4).toFixed(1) + 'vh';
+  item.style.marginBottom = (2 + Math.random() * 5).toFixed(1) + 'vh';
 });
 
 // ---- Smooth glide to a section (Lenis if it loaded, otherwise a built-in glide) ----
@@ -241,8 +241,29 @@ function initMotion() {
     );
   });
 
+  // Background light turns and drifts as you scroll the spaces
+  gsap.to('.bg-orbit', {
+    rotation: 140,
+    y: '45vh',
+    scale: 1.25,
+    ease: 'none',
+    scrollTrigger: { trigger: '#spaces', start: 'top bottom', end: 'bottom top', scrub: 1 }
+  });
+
+  // Story box wipes open from the bottom, like a card lifting into place
+  gsap.utils.toArray('.story-box').forEach(el => {
+    gsap.fromTo(el,
+      { clipPath: 'inset(100% 0% 0% 0%)', y: 60, scale: 0.97 },
+      {
+        clipPath: 'inset(0% 0% 0% 0%)', y: 0, scale: 1,
+        duration: 1.4, ease: 'power4.out',
+        scrollTrigger: { trigger: el, start: 'top 85%' }
+      }
+    );
+  });
+
   // Story text and pull quotes rise into view as you scroll
-  gsap.utils.toArray('.story-block, .roman-item, .prod-row, .custom-layout > div').forEach(el => {
+  gsap.utils.toArray('.story-block:not(.story-box), .roman-item, .prod-row, .custom-layout > div').forEach(el => {
     gsap.from(el, {
       opacity: 0,
       y: 50,
