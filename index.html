@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=13">
+  <link rel="stylesheet" href="styles.css?v=14">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2872QBM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -30,11 +30,22 @@
       <a href="#services">03. Services</a>
       <a href="#products">04. Products</a>
       <a href="#about">05. About</a>
-      <a href="#contact">06. Contact</a>
+      <a href="#custom">06. Custom</a>
+      <a href="#contact">07. Contact</a>
     </nav>
-    <button id="k" class="pill-btn" type="button" aria-label="Switch ambient light temperature">2700K</button>
+    <button id="k" class="pill-btn" type="button" aria-label="Choose light colour temperature" aria-expanded="false" aria-controls="temp-panel">2700K</button>
   </header>
-  <div class="temp-guide" id="temp-guide" role="note">Tap here to change the light colour temperature</div>
+
+  <div class="temp-guide" id="temp-guide" role="note">Choose your light colour temperature</div>
+
+  <div class="temp-panel" id="temp-panel" role="menu" aria-label="Light colour temperature">
+    <p class="temp-title">Light colour temperature</p>
+    <button class="temp-opt" type="button" data-k="2700" style="--sw:#f0a14a"><span class="sw"></span><span><b>2700K Warm White</b><small>Bedroom</small></span></button>
+    <button class="temp-opt" type="button" data-k="3000" style="--sw:#f7cf8a"><span class="sw"></span><span><b>3000K Soft White</b><small>Living room</small></span></button>
+    <button class="temp-opt" type="button" data-k="4000" style="--sw:#fbeed8"><span class="sw"></span><span><b>4000K Neutral White</b><small>Kitchen</small></span></button>
+    <button class="temp-opt" type="button" data-k="5000" style="--sw:#f3f7ff"><span class="sw"></span><span><b>5000K Daylight</b><small>Home office</small></span></button>
+    <button class="temp-opt" type="button" data-k="6500" style="--sw:#d6e8ff"><span class="sw"></span><span><b>6500K Cool Daylight</b><small>Garage</small></span></button>
+  </div>
 
   <main>
     <!-- HERO: headline types once -->
@@ -48,34 +59,51 @@
       </div>
     </section>
 
-    <!-- SPACES: bubbles appear one by one as you scroll, alternating left and right.
-         Each project starts with a named bubble; its other photos have no name. -->
+    <!-- SPACES + STORY: bubbles and founder story interleaved, scattered across the page -->
     <section id="spaces" class="spaces">
       <div class="seq">
 
-        <figure class="seq-item l">
+        <p class="tag">Selected Spaces</p>
+
+        <figure class="seq-item">
           <div class="seq-orb"><img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang"></div>
           <figcaption class="seq-label"><b>As I Am</b><small>Bukit Bintang · Hospitality &amp; F&amp;B · 2700K–3000K</small></figcaption>
         </figure>
-        <figure class="seq-item r"><div class="seq-orb"><img src="images/glow-shelf-detail.jpg" alt="As I Am, glow shelf detail"></div></figure>
-        <figure class="seq-item l"><div class="seq-orb"><img src="images/black-marble-room-1.jpg" alt="As I Am, black marble room"></div></figure>
-        <figure class="seq-item r"><div class="seq-orb"><img src="images/black-marble-room-2.jpg" alt="As I Am, black marble room two"></div></figure>
-        <figure class="seq-item l"><div class="seq-orb"><img src="images/open-kitchen-counter.jpg" alt="As I Am, backlit stone counter"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/glow-shelf-detail.jpg" alt="As I Am, glow shelf detail"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/black-marble-room-1.jpg" alt="As I Am, black marble room"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/black-marble-room-2.jpg" alt="As I Am, black marble room two"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/open-kitchen-counter.jpg" alt="As I Am, backlit stone counter"></div></figure>
 
-        <figure class="seq-item r">
-          <div class="seq-orb"><img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118"></div>
+        <div class="story-block" id="about">
+          <p class="tag">Our Story</p>
+          <p class="story-text">Nichi Electric didn’t start with investors or a fancy showroom. It started with our founder, the eldest daughter in a working-class Chinese family with very little, working from a young age to help put food on the table and support her younger siblings.</p>
+          <p class="story-text">That grit took her from Malaysia to earning a business degree in Japan and studying in the UK, before bringing her back to Kuala Lumpur with a sharp eye for detail. She started out on dusty construction sites selling architectural switches, and quickly realized that even the best interior looks flat if the lighting is wrong. So in 2007, she founded Nichi Electric to fix that.</p>
+        </div>
+
+        <figure class="seq-item"><div class="seq-orb"><img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118"></div>
           <figcaption class="seq-label"><b>Kapten Batik</b><small>Merdeka 118 · Retail &amp; Commercial · 3000K CRI 95+</small></figcaption>
         </figure>
-        <figure class="seq-item l"><div class="seq-orb"><img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, backlit shelving"></div></figure>
-        <figure class="seq-item r"><div class="seq-orb"><img src="images/kapten-batik-shelving-2.jpg" alt="Kapten Batik, shelving two"></div></figure>
-        <figure class="seq-item l"><div class="seq-orb"><img src="images/kapten-batik-ceiling.jpg" alt="Kapten Batik, ceiling"></div></figure>
-        <figure class="seq-item r"><div class="seq-orb"><img src="images/kapten-batik-display-cabinet.jpg" alt="Kapten Batik, display cabinet"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, backlit shelving"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/kapten-batik-shelving-2.jpg" alt="Kapten Batik, shelving two"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/kapten-batik-ceiling.jpg" alt="Kapten Batik, ceiling"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/kapten-batik-display-cabinet.jpg" alt="Kapten Batik, display cabinet"></div></figure>
 
-        <figure class="seq-item l">
-          <div class="seq-orb"><img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara"></div>
+        <div class="story-block right">
+          <p class="pull">Even the best interior looks flat if the lighting is wrong.</p>
+          <p class="story-text">Nearly two decades later, we still run things the same way: <strong>we care more about how your space looks when the lights switch on than making a quick sale.</strong> If a fixture won’t work for your ceiling height or mood, we’ll tell you straight.</p>
+        </div>
+
+        <figure class="seq-item"><div class="seq-orb"><img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara"></div>
           <figcaption class="seq-label"><b>Steka Grill House</b><small>Mont Kiara · Hospitality &amp; F&amp;B · 2700K Warm Timber</small></figcaption>
         </figure>
-        <figure class="seq-item r"><div class="seq-orb"><img src="images/booth-seating.jpg" alt="Steka Grill House, booth seating"></div></figure>
+        <figure class="seq-item"><div class="seq-orb"><img src="images/booth-seating.jpg" alt="Steka Grill House, booth seating"></div></figure>
+
+        <div class="story-block">
+          <p class="pull">Lighting we genuinely stand behind.</p>
+          <p class="story-text">Alongside our sister company, EBS Home Concept, we deliver lighting schemes and switches that we genuinely stand behind.</p>
+          <p class="story-text trade-line">For designers and contractors: IES photometric files, lux planning, DALI/Triac testing, on-site mockups, and trade pricing.
+            <a class="line-link cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20trade%20spec%20pack." target="_blank" rel="noopener">Request Trade Spec Pack →</a></p>
+        </div>
 
       </div>
     </section>
@@ -181,29 +209,48 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section id="about" class="section-band">
-      <div class="container about-layout">
+    <!-- CUSTOM MADE ENQUIRY -->
+    <section id="custom" class="section-band">
+      <div class="container custom-layout">
         <div>
-          <span class="eyebrow">Our Story</span>
-          <h2>Built from the ground up on honest advice.</h2>
-          <div class="miles">
-            <div><span>Founded</span><strong>2007</strong></div>
-            <div><span>Showroom</span><strong>Sri Hartamas</strong></div>
-            <div><span>Sister Brand</span><strong>EBS Home Concept</strong></div>
-          </div>
-          <div class="trade-box">
-            <span class="eyebrow">For Designers &amp; Contractors</span>
-            <p>IES photometric files, lux planning, DALI/Triac testing, on-site mockups, and trade pricing.</p>
-            <a class="line-link cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20trade%20spec%20pack." target="_blank" rel="noopener">Request Trade Spec Pack →</a>
-          </div>
+          <span class="eyebrow">Custom Made</span>
+          <h2>Made for your space</h2>
+          <p class="muted">Have a fixture in mind that doesn’t exist off the shelf? Describe it below, and our Sri Hartamas team will come back to you with options.</p>
+          <a class="btn" href="https://wa.me/60162069971?text=Hi%20Nichi%20Electric%2C%20I%27d%20like%20to%20discuss%20a%20custom%20made%20lighting%20piece." target="_blank" rel="noopener">Discuss on WhatsApp</a>
         </div>
 
-        <div class="story-copy">
-          <p>Nichi Electric didn’t start with investors or a fancy showroom. It started with our founder, the eldest daughter in a working-class Chinese family with very little, working from a young age to help put food on the table and support her younger siblings.</p>
-          <p>That grit took her from Malaysia to earning a business degree in Japan and studying in the UK, before bringing her back to Kuala Lumpur with a sharp eye for detail. She started out on dusty construction sites selling architectural switches, and quickly realized that even the best interior looks flat if the lighting is wrong. So in 2007, she founded Nichi Electric to fix that.</p>
-          <p>Nearly two decades later, we still run things the same way: <strong>we care more about how your space looks when the lights switch on than making a quick sale.</strong> If a fixture won't work for your ceiling height or mood, we’ll tell you straight. Alongside our sister company, EBS Home Concept, we deliver lighting schemes and switches that we genuinely stand behind.</p>
-        </div>
+        <form id="custom-form" action="https://formspree.io/f/mwlkpana" method="POST">
+          <input type="hidden" name="_subject" value="Custom made enquiry">
+          <div class="two-input">
+            <label>Name<input name="name" required placeholder="Your name"></label>
+            <label>Email<input name="email" type="email" required placeholder="you@company.com"></label>
+          </div>
+          <label>Phone<input name="phone" type="tel" placeholder="+60"></label>
+          <label>What do you need?
+            <select name="item">
+              <option>Custom fixture</option>
+              <option>Custom luminaire or shade</option>
+              <option>Backlit panel or feature</option>
+              <option>Something else</option>
+            </select>
+          </label>
+          <label>Colour temperature
+            <select name="colour">
+              <option>2700K Warm White</option>
+              <option>3000K Soft White</option>
+              <option>4000K Neutral White</option>
+              <option>5000K Daylight</option>
+              <option>6500K Cool Daylight</option>
+            </select>
+          </label>
+          <label>Describe your idea
+            <textarea name="message" rows="4" required placeholder="Size, where it goes, the look you want..."></textarea>
+          </label>
+          <div class="btn-row">
+            <button class="btn solid" type="submit">Send Custom Enquiry</button>
+          </div>
+          <p class="form-status" role="status"></p>
+        </form>
       </div>
     </section>
 
@@ -242,7 +289,7 @@
             <button class="btn solid" type="submit">Send Enquiry</button>
             <button class="btn" type="button" id="via">Send via WhatsApp Instead</button>
           </div>
-          <p id="status" role="status"></p>
+          <p class="form-status" id="status" role="status"></p>
         </form>
       </div>
     </section>
@@ -257,6 +304,7 @@
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
+        <a href="#custom">Custom Made</a>
         <a href="#contact">Contact</a>
       </div>
       <div>

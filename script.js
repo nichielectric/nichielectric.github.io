@@ -7,39 +7,51 @@ let lenis = null; // set by initMotion when smooth scrolling starts
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
-// Colour temperature button: cycles 2700K > 3000K > 3500K > 4000K
-const TEMPS = ['2700', '3000', '3500', '4000'];
+// ---- Colour temperature guide (values from the light temperature chart) ----
+const TEMPS = ['2700', '3000', '4000', '5000', '6500'];
+const pill = $('#k');
+const panel = $('#temp-panel');
+const guide = $('#temp-guide');
+
 const setK = k => {
   document.documentElement.dataset.k = k;
-  $('#k').textContent = k + 'K';
+  pill.textContent = k + 'K';
+  $$('.temp-opt').forEach(o => o.classList.toggle('on', o.dataset.k === k));
   try { localStorage.setItem('k', k); } catch (e) {}
 };
 let savedK;
 try { savedK = localStorage.getItem('k'); } catch (e) {}
 setK(TEMPS.includes(savedK) ? savedK : '2700');
 
-// First-visit guide arrow: hides after the button has been used once
-const guide = $('#temp-guide');
+// First-visit arrow hides once the guide has been opened
 let guideSeen = false;
 try { guideSeen = localStorage.getItem('tempGuideSeen') === '1'; } catch (e) {}
 if (guideSeen) guide.classList.add('hide');
-
-$('#k').onclick = () => {
-  const i = TEMPS.indexOf(document.documentElement.dataset.k);
-  setK(TEMPS[(i + 1) % TEMPS.length]);
+const markGuideSeen = () => {
   guide.classList.add('hide');
   try { localStorage.setItem('tempGuideSeen', '1'); } catch (e) {}
 };
 
-// Randomised bubble placement: each bubble sits a little differently in from its side
-$$('.seq-item').forEach(item => {
-  const offset = 3 + Math.random() * 14; // vw in from the edge
-  if (item.classList.contains('l')) item.style.marginLeft = offset.toFixed(1) + 'vw';
-  else item.style.marginRight = offset.toFixed(1) + 'vw';
-  item.style.marginTop = (Math.random() * 6 - 2).toFixed(1) + 'vh';
+pill.onclick = e => {
+  e.stopPropagation();
+  const open = panel.classList.toggle('open');
+  pill.setAttribute('aria-expanded', String(open));
+  markGuideSeen();
+};
+$$('.temp-opt').forEach(o => o.onclick = () => {
+  setK(o.dataset.k);
+  panel.classList.remove('open');
+  pill.setAttribute('aria-expanded', 'false');
+  markGuideSeen();
+});
+document.addEventListener('click', e => {
+  if (!panel.contains(e.target) && e.target !== pill) panel.classList.remove('open');
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { panel.classList.remove('open'); pill.setAttribute('aria-expanded', 'false'); }
 });
 
-// Typewriter headline: types letter by letter once, then stops (does not need GSAP)
+// ---- Typewriter headline: types once, with a short pause at each space ----
 const headline = 'Lighting designed to create atmosphere and delight.';
 const heroTitle = $('.hero-title');
 const typeEl = $('#type');
@@ -52,12 +64,43 @@ if (reduce) {
   (function typeOnce() {
     n++;
     typeEl.textContent = headline.slice(0, n);
-    if (n < headline.length) setTimeout(typeOnce, 110);
+    if (n < headline.length) setTimeout(typeOnce, headline[n - 1] === ' ' ? 35 : 70);
     else heroTitle.classList.add('typed-done');
   })();
 }
 
-// Product specification modal (does not need GSAP)
+// ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
+$$('.seq-item').forEach(item => {
+  item.style.marginLeft = (Math.random() * 58).toFixed(1) + '%';
+  item.style.marginTop = (Math.random() * 3).toFixed(1) + 'vh';
+});
+
+// ---- Smooth glide to a section (Lenis if it loaded, otherwise a built-in glide) ----
+const easeOutQuart = t => 1 - Math.pow(1 - t, 4);
+
+function glideTo(target) {
+  const start = window.scrollY;
+  const end = target.getBoundingClientRect().top + window.scrollY - 56;
+  const dur = 1800;
+  const t0 = performance.now();
+  const step = now => {
+    const p = Math.min(1, (now - t0) / dur);
+    window.scrollTo(0, start + (end - start) * easeOutQuart(p));
+    if (p < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+$$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+  const id = a.getAttribute('href');
+  const target = id.length > 1 ? document.querySelector(id) : null;
+  if (!target) return;
+  e.preventDefault();
+  if (lenis) lenis.scrollTo(target, { offset: -56, duration: 2.2, easing: easeOutQuart });
+  else glideTo(target);
+}));
+
+// ---- Product specification modal ----
 const specModal = $('#d');
 const specBody = $('#body');
 
@@ -85,7 +128,7 @@ $$('.prod-row').forEach(row => {
 specModal.addEventListener('close', () => { if (lenis) lenis.start(); });
 $('#x').onclick = () => specModal.close();
 
-// Analytics for links
+// ---- Analytics for links ----
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
@@ -96,30 +139,33 @@ document.addEventListener('click', e => {
   }
 });
 
-// Enquiry form: Formspree first, WhatsApp as the fallback
-const f = $('#f');
-const openWA = m => window.open('https://wa.me/60162069971?text=' + encodeURIComponent(m), '_blank', 'noopener');
+// ---- Enquiry forms: Formspree, with WhatsApp as a fallback on the contact form ----
+const wireForm = form => {
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const s = form.querySelector('[role="status"]');
+    s.textContent = 'Sending…';
+    try {
+      const r = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
+      if (!r.ok) throw 0;
+      track('inquiry_form_submit', { form: form.id });
+      form.reset();
+      s.textContent = 'Enquiry sent. We will be in touch shortly.';
+    } catch (err) {
+      s.textContent = 'Could not send via email. Please use WhatsApp instead.';
+    }
+  };
+};
+wireForm($('#f'));
+wireForm($('#custom-form'));
 
+const openWA = m => window.open('https://wa.me/60162069971?text=' + encodeURIComponent(m), '_blank', 'noopener');
 $('#via').onclick = () => {
+  const f = $('#f');
   if (!f.reportValidity()) return;
   const d = Object.fromEntries(new FormData(f));
   track('whatsapp_click', { link: 'form', inquiry_role: d.role });
   openWA(`Hi Nichi Electric, I'm ${d.name} (${d.role}).\n${d.message}\nEmail: ${d.email}\nPhone: ${d.phone || '-'}`);
-};
-
-f.onsubmit = async e => {
-  e.preventDefault();
-  const s = $('#status');
-  s.textContent = 'Sending…';
-  try {
-    const r = await fetch(f.action, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } });
-    if (!r.ok) throw 0;
-    track('inquiry_form_submit', { inquiry_role: new FormData(f).get('role') });
-    f.reset();
-    s.textContent = 'Enquiry sent. We will be in touch shortly.';
-  } catch (err) {
-    s.textContent = 'Could not send via email. Please click "Send via WhatsApp Instead".';
-  }
 };
 
 // ---- Motion: Lenis smooth scroll + GSAP ScrollTrigger ----
@@ -164,21 +210,12 @@ function initMotion() {
   if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || reduce) return;
   gsap.registerPlugin(ScrollTrigger);
 
-  // Smooth scrolling: Lenis driven by GSAP's ticker so both stay in sync
+  // Heavier, draggy scroll (low lerp = the page catches up slowly, like Kim Gordon's site)
   if (typeof Lenis !== 'undefined') {
-    lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.06, wheelMultiplier: 0.8, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add(time => lenis.raf(time * 1000));
     gsap.ticker.lagSmoothing(0);
-
-    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-      const id = a.getAttribute('href');
-      const target = id.length > 1 ? document.querySelector(id) : null;
-      if (!target) return;
-      e.preventDefault();
-      // Slow, eased glide to the section (about 2 seconds)
-      lenis.scrollTo(target, { offset: -56, duration: 2, easing: t => 1 - Math.pow(1 - t, 4) });
-    }));
   }
 
   // Warm spotlight drifts as you scroll the page
@@ -189,7 +226,7 @@ function initMotion() {
     scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
   });
 
-  // Bubbles start hidden and pop in one after another as you scroll, left then right
+  // Bubbles pop in one after another as you scroll, with an elastic scrub
   $$('.seq-item').forEach(item => {
     gsap.fromTo(item.querySelector('.seq-orb'),
       { scale: 0.3, opacity: 0 },
@@ -202,7 +239,18 @@ function initMotion() {
     );
   });
 
-  // Map starts zoomed in and pulls back to the street level as it comes into view
+  // Story text and pull quotes rise into view as you scroll
+  gsap.utils.toArray('.story-block, .roman-item, .prod-row, .custom-layout > div').forEach(el => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 50,
+      duration: 1.2,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+
+  // Map starts zoomed in and pulls back to street level as it comes into view
   gsap.fromTo('.map',
     { scale: 1.4 },
     { scale: 1, duration: 2.4, ease: 'power3.out', scrollTrigger: { trigger: '.map-wrap', start: 'top 85%', once: true } }
@@ -216,17 +264,6 @@ function initMotion() {
       ...to,
       ease: 'none',
       scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
-    });
-  });
-
-  // Editorial reveals
-  gsap.utils.toArray('.roman-item, .prod-row').forEach(el => {
-    gsap.from(el, {
-      opacity: 0,
-      y: 40,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%' }
     });
   });
 }
