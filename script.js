@@ -52,7 +52,7 @@ document.addEventListener('keydown', e => {
 });
 
 // ---- Typewriter headline: types once, with a short pause at each space ----
-const headline = 'Lighting designed to create atmosphere and delight.';
+const headline = 'Lighting designed to create an atmosphere of quiet luxury';
 const heroTitle = $('.hero-title');
 const typeEl = $('#type');
 if (reduce) {
@@ -314,17 +314,21 @@ function initTavern() {
     .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
     .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
 
-  // Headline types once it reaches the middle of the screen
+  // Headline types over the photo as the room starts to open
   ScrollTrigger.create({
-    trigger: '#top',
-    start: 'top 70%',
+    trigger: '#tavern',
+    start: 'top -2%',
     once: true,
     onEnter: () => window.startType && window.startType()
   });
-  // Hero text fades up into place as it arrives
-  gsap.fromTo('.hero-center', { opacity: 0, y: 60 }, {
-    opacity: 1, y: 0,
-    scrollTrigger: { trigger: '#top', start: 'top 95%', end: 'top 35%', scrub: true }
+  // Headline fades in as the room opens, and out as the room ends
+  gsap.fromTo('.tv-title', { opacity: 0, y: 40 }, {
+    opacity: 1, y: 0, ease: 'none',
+    scrollTrigger: { trigger: '#tavern', start: 'top 85%', end: 'top 35%', scrub: true }
+  });
+  gsap.to('.tv-title', {
+    opacity: 0, y: -40, ease: 'none',
+    scrollTrigger: { trigger: '#tavern', start: 'bottom 80%', end: 'bottom 40%', scrub: true }
   });
 }
 
