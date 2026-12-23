@@ -35,7 +35,7 @@ if (reduce) {
   })();
 }
 
-// Smooth scrolling (Lenis) + scroll animations (GSAP / ScrollTrigger)
+// Smooth scrolling (Lenis) + scroll animations (GSAP / ScrollTrigger).
 // If the CDN scripts fail to load, the page still works with normal scrolling.
 const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
 let lenis = null;
@@ -57,8 +57,6 @@ if (hasGSAP && typeof Lenis !== 'undefined' && !reduce) {
   }));
 }
 
-const bubbles = $$('.bubble');
-
 if (hasGSAP && !reduce) {
   // Warm spotlight drifts as you scroll the page
   gsap.to('.ambient-spot', {
@@ -68,15 +66,16 @@ if (hasGSAP && !reduce) {
     scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
   });
 
-  // Hero stage: pinned while the bubbles pop in one by one with an elastic scrub
-  const stageTl = gsap.timeline({
-    scrollTrigger: { trigger: '#top', start: 'top top', end: '+=200%', pin: true, scrub: 0.8 }
-  });
-  bubbles.forEach((b, i) => {
-    stageTl.fromTo(b,
-      { scale: 0, opacity: 0 },
-      { scale: 1, opacity: 1, duration: 1, ease: 'back.out(1.8)' },
-      i * 0.9
+  // Each bubble pops in as you scroll, one after another, with an elastic scrub
+  $$('.seq-item').forEach(item => {
+    gsap.fromTo(item.querySelector('.seq-orb'),
+      { scale: 0.3, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        ease: 'back.out(1.6)',
+        scrollTrigger: { trigger: item, start: 'top 92%', end: 'top 55%', scrub: 0.6 }
+      }
     );
   });
 
@@ -102,103 +101,6 @@ if (hasGSAP && !reduce) {
     });
   });
 }
-
-// Magnetic hover on each bubble
-bubbles.forEach(b => {
-  const orb = b.querySelector('.orb');
-  if (!hasGSAP || reduce) return;
-  b.addEventListener('pointermove', e => {
-    const r = b.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
-    const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
-    gsap.to(orb, { x: dx * 14, y: dy * 14, duration: 0.4, ease: 'power3.out' });
-  });
-  b.addEventListener('pointerleave', () => {
-    gsap.to(orb, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
-  });
-});
-
-// Project data for the gallery
-const P = {
-  asiam: {
-    name: 'As I Am',
-    loc: 'Bukit Bintang',
-    desc: 'Intimate dining, with light drawn to the table and textured surfaces.',
-    cct: '2700K–3000K',
-    cri: '95+',
-    fixtures: 'Sculptural pendants, LED strips, backlit stone counter',
-    imgs: ['red-dining-room', 'glow-shelf-detail', 'black-marble-room-1', 'black-marble-room-2', 'open-kitchen-counter']
-  },
-  kapten: {
-    name: 'Kapten Batik',
-    loc: 'Merdeka 118',
-    desc: 'Retail display where the backlit shelving and batik pattern lead the eye.',
-    cct: '3000K',
-    cri: '95+',
-    fixtures: 'Backlit panels and shelving, linear LED ceiling strips',
-    imgs: ['kapten-batik-reception', 'kapten-batik-shelving-1', 'kapten-batik-shelving-2', 'kapten-batik-ceiling', 'kapten-batik-display-cabinet']
-  },
-  steka: {
-    name: 'Steka Grill House',
-    loc: 'Mont Kiara',
-    desc: 'Warm dining atmosphere around timber and wine display.',
-    cct: '2700K',
-    cri: '95+',
-    fixtures: 'Backlit wine wall, wall sconces',
-    imgs: ['wine-wall', 'booth-seating']
-  }
-};
-
-// Full-screen project gallery: photos pop in as circular bubbles while you scroll
-const gal = $('#gallery');
-const galTrack = $('#g-track');
-let galTriggers = [];
-
-function openGallery(key) {
-  const p = P[key];
-  $('#g-title').textContent = p.name;
-  $('#g-desc').textContent = p.loc + ' · ' + p.desc;
-  $('#g-specs').innerHTML =
-    `<div><span>Colour Temp</span><strong>${p.cct}</strong></div>` +
-    `<div><span>CRI</span><strong>${p.cri}</strong></div>` +
-    `<div><span>Fixtures</span><strong>${p.fixtures}</strong></div>`;
-
-  galTrack.innerHTML = p.imgs.map((img, i) =>
-    `<figure class="g-item ${i % 2 ? 'right' : 'left'}">
-       <div class="g-orb"><img src="images/${img}.jpg" alt="${p.name}: ${img.replace(/-/g, ' ')}" loading="lazy"></div>
-     </figure>`
-  ).join('');
-
-  gal.showModal();
-  gal.scrollTop = 0;
-  if (lenis) lenis.stop();
-
-  if (hasGSAP && !reduce) {
-    $$('.g-item').forEach(item => {
-      const tween = gsap.from(item.querySelector('.g-orb'), {
-        scale: 0.4,
-        opacity: 0,
-        duration: 1,
-        ease: 'back.out(1.5)',
-        scrollTrigger: { trigger: item, scroller: gal, start: 'top 90%', end: 'top 45%', scrub: 0.6 }
-      });
-      galTriggers.push(tween.scrollTrigger);
-    });
-    // Images load lazily, so recalculate positions as each one arrives
-    $$('#g-track img').forEach(img => img.addEventListener('load', () => ScrollTrigger.refresh()));
-  }
-}
-
-function cleanupGallery() {
-  galTriggers.forEach(t => t.kill());
-  galTriggers = [];
-  if (lenis) lenis.start();
-}
-
-gal.addEventListener('close', cleanupGallery);
-$('#gx').onclick = () => gal.close();
-
-bubbles.forEach(b => b.addEventListener('click', () => openGallery(b.dataset.p)));
 
 // Product specification modal
 const specModal = $('#d');
