@@ -309,23 +309,28 @@ function initTavern() {
   const tl = gsap.timeline({
     scrollTrigger: { trigger: '#tavern', start: 'top top', end: 'bottom bottom', scrub: 1 }
   });
-  tl.fromTo('.tv-photo', { scale: 1.3 }, { scale: 1, ease: 'none', duration: 3 }, 0)
+  const vid = $('.tv-photo');
+  if (vid && vid.tagName === 'VIDEO') {
+    vid.pause();
+    // Scroll position drives the video frame: the dark room lights up as you move down
+    ScrollTrigger.create({
+      trigger: '#tavern',
+      start: 'top top',
+      end: 'bottom bottom',
+      scrub: 0.4,
+      onUpdate: self => {
+        if (vid.duration) vid.currentTime = self.progress * vid.duration;
+      }
+    });
+  }
+  tl.fromTo('.tv-photo', { scale: 1.12 }, { scale: 1, ease: 'none', duration: 3 }, 0)
     .to('.tv-dark', { opacity: 0, ease: 'none', duration: 2.4 }, 0.2)
     .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
     .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
 
-  // Headline types over the photo as the room starts to open
-  ScrollTrigger.create({
-    trigger: '#tavern',
-    start: 'top -2%',
-    once: true,
-    onEnter: () => window.startType && window.startType()
-  });
+  // Headline types over the photo once the page has settled
+  setTimeout(() => window.startType && window.startType(), 700);
   // Headline fades in as the room opens, and out as the room ends
-  gsap.fromTo('.tv-title', { opacity: 0, y: 40 }, {
-    opacity: 1, y: 0, ease: 'none',
-    scrollTrigger: { trigger: '#tavern', start: 'top 85%', end: 'top 35%', scrub: true }
-  });
   gsap.to('.tv-title', {
     opacity: 0, y: -40, ease: 'none',
     scrollTrigger: { trigger: '#tavern', start: 'bottom 80%', end: 'bottom 40%', scrub: true }
