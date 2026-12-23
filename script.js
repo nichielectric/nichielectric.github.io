@@ -39,7 +39,61 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-// Kim Gordon clean upward scroll reveals
+// Kim Gordon Pop-Up Bubble Animation + Scroll Marquees + Spotlight
+const bubbleStage = $('.bubble-stage');
+const bubbles = $$('.bubble');
+const marquees = $$('.marquee-inner');
+const spot = $('.ambient-spot');
+
+// Smooth spring-like easeOutBack curve for bubble pop-up
+const easeOutBack = t => {
+  const c1 = 1.70158;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
+};
+
+function onRaf(time) {
+  if (lenis && time) lenis.raf(time);
+
+  const y = window.scrollY;
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pageP = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+
+  // 1. Pop up each project bubble sequentially as user scrolls through .bubble-stage
+  if (bubbleStage) {
+    const rect = bubbleStage.getBoundingClientRect();
+    const scrollable = bubbleStage.offsetHeight - window.innerHeight;
+    const stageP = scrollable > 0 ? Math.min(Math.max(-rect.top / scrollable, 0), 1) : 0;
+
+    bubbles.forEach((b, idx) => {
+      const triggerAt = parseFloat(b.dataset.at || '0');
+      const localP = Math.min(Math.max((stageP - triggerAt) / 0.16, 0), 1);
+      const scale = localP === 0 ? 0.15 : 0.15 + 0.85 * easeOutBack(localP);
+      const opacity = Math.min(localP * 1.8, 1);
+      const floatY = (stageP - triggerAt) * (idx % 2 === 0 ? -42 : 34);
+      b.style.opacity = opacity.toFixed(3);
+      b.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      b.style.pointerEvents = localP > 0.25 ? 'auto' : 'none';
+    });
+  }
+
+  // 2. Ambient spotlight sweep
+  if (spot) {
+    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(pageP * 3.14) * 18).toFixed(1)}vw), ${(pageP * 40).toFixed(1)}vh, 0)`;
+  }
+
+  // 3. Scroll-scrubbed horizontal marquees
+  marquees.forEach(m => {
+    const dir = Number(m.dataset.dir || -1);
+    const shift = ((y * 0.2) % 420) * dir;
+    m.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+  });
+
+  requestAnimationFrame(onRaf);
+}
+requestAnimationFrame(onRaf);
+
+// Upward reveals for lower editorial sections
 const revealEls = $$('.exp-grid, .roman-item, .work-card, .prod-row, .about-layout > div, .contact-layout > *');
 revealEls.forEach(el => el.classList.add('reveal'));
 const io = new IntersectionObserver(entries => {
@@ -51,31 +105,6 @@ const io = new IntersectionObserver(entries => {
   });
 }, { threshold: 0.1 });
 revealEls.forEach(el => io.observe(el));
-
-// Scroll-scrubbed marquees & subtle spotlight drift
-const marquees = $$('.marquee-inner');
-const spot = $('.ambient-spot');
-
-function onRaf(time) {
-  if (lenis && time) lenis.raf(time);
-
-  const y = window.scrollY;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const p = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
-
-  if (spot) {
-    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(p * 3.14) * 16).toFixed(1)}vw), ${(p * 42).toFixed(1)}vh, 0)`;
-  }
-
-  marquees.forEach(m => {
-    const dir = Number(m.dataset.dir || -1);
-    const shift = ((y * 0.18) % 420) * dir;
-    m.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
-  });
-
-  requestAnimationFrame(onRaf);
-}
-requestAnimationFrame(onRaf);
 
 // Smooth anchor links
 $$('a[href^="#"]').forEach(a => {
