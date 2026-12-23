@@ -64,7 +64,8 @@ if (reduce) {
   (function typeOnce() {
     n++;
     typeEl.textContent = headline.slice(0, n);
-    if (n < headline.length) setTimeout(typeOnce, headline[n - 1] === ' ' ? 35 : 70);
+    // A short pause after each finished word, then quick letters
+    if (n < headline.length) setTimeout(typeOnce, headline[n - 1] === ' ' ? 260 : 60);
     else heroTitle.classList.add('typed-done');
   })();
 }
