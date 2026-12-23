@@ -39,50 +39,35 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-// Kim Gordon Pop-Up Bubble Animation + Scroll Marquees + Spotlight
-const bubbleStage = $('.bubble-stage');
-const bubbles = $$('.bubble');
+// KIM GORDON POP-UP BUBBLE OBSERVER (Each bubble pops in as you scroll down to it)
+const projectBubbles = $$('.project-bubble');
+const bubbleObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('popped');
+    } else if (entry.boundingClientRect.top > 0) {
+      // Re-arms if user scrolls back up above the bubble so it pops again on re-scroll
+      entry.target.classList.remove('popped');
+    }
+  });
+}, { threshold: 0.18 });
+projectBubbles.forEach(b => bubbleObserver.observe(b));
+
+// Scroll-scrubbed marquee & subtle spotlight drift
 const marquees = $$('.marquee-inner');
 const spot = $('.ambient-spot');
-
-// Smooth spring-like easeOutBack curve for bubble pop-up
-const easeOutBack = t => {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2);
-};
 
 function onRaf(time) {
   if (lenis && time) lenis.raf(time);
 
   const y = window.scrollY;
   const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const pageP = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+  const p = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
 
-  // 1. Pop up each project bubble sequentially as user scrolls through .bubble-stage
-  if (bubbleStage) {
-    const rect = bubbleStage.getBoundingClientRect();
-    const scrollable = bubbleStage.offsetHeight - window.innerHeight;
-    const stageP = scrollable > 0 ? Math.min(Math.max(-rect.top / scrollable, 0), 1) : 0;
-
-    bubbles.forEach((b, idx) => {
-      const triggerAt = parseFloat(b.dataset.at || '0');
-      const localP = Math.min(Math.max((stageP - triggerAt) / 0.16, 0), 1);
-      const scale = localP === 0 ? 0.15 : 0.15 + 0.85 * easeOutBack(localP);
-      const opacity = Math.min(localP * 1.8, 1);
-      const floatY = (stageP - triggerAt) * (idx % 2 === 0 ? -42 : 34);
-      b.style.opacity = opacity.toFixed(3);
-      b.style.transform = `translate3d(0, ${floatY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      b.style.pointerEvents = localP > 0.25 ? 'auto' : 'none';
-    });
-  }
-
-  // 2. Ambient spotlight sweep
   if (spot) {
-    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(pageP * 3.14) * 18).toFixed(1)}vw), ${(pageP * 40).toFixed(1)}vh, 0)`;
+    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(p * 3.14) * 16).toFixed(1)}vw), ${(p * 42).toFixed(1)}vh, 0)`;
   }
 
-  // 3. Scroll-scrubbed horizontal marquees
   marquees.forEach(m => {
     const dir = Number(m.dataset.dir || -1);
     const shift = ((y * 0.2) % 420) * dir;
@@ -93,32 +78,19 @@ function onRaf(time) {
 }
 requestAnimationFrame(onRaf);
 
-// Upward reveals for lower editorial sections
-const revealEls = $$('.exp-grid, .roman-item, .work-card, .prod-row, .about-layout > div, .contact-layout > *');
-revealEls.forEach(el => el.classList.add('reveal'));
-const io = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.classList.add('in');
-      io.unobserve(e.target);
-    }
-  });
-}, { threshold: 0.1 });
-revealEls.forEach(el => io.observe(el));
-
 // Smooth anchor links
 $$('a[href^="#"]').forEach(a => {
   a.onclick = e => {
     const target = $(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    if (a.getAttribute('href') === '#projects') track('space_entered', { method: 'anchor_click' });
+    if (a.getAttribute('href') === '#spaces') track('space_entered', { method: 'anchor_click' });
     if (lenis) lenis.scrollTo(target);
     else target.scrollIntoView({ behavior: 'smooth' });
   };
 });
 
-// Project & Product Lightbox Drawer
+// Full-Screen Project Gallery Modal
 const P = {
   asiam: [
     'As I Am, Bukit Bintang',
@@ -146,7 +118,8 @@ const P = {
   ]
 };
 
-const showDrawer = html => {
+const showModal = (tag, html) => {
+  $('#modal-tag').textContent = tag;
   $('#body').innerHTML = html;
   $('#d').showModal();
   $('#d').scrollTop = 0;
@@ -155,18 +128,28 @@ const showDrawer = html => {
 $$('[data-p]').forEach(el => {
   el.onclick = () => {
     const [t, a, k, r, f, imgs] = P[el.dataset.p];
-    showDrawer(
-      `<h2>${t}</h2>
-       <p><strong>Atmosphere:</strong> ${a}<br>
-       <strong>Colour temperature:</strong> ${k}<br>
-       <strong>CRI:</strong> ${r}<br>
-       <strong>Fixtures:</strong> ${f}</p>` +
-      imgs.map(i => `<img src="images/${i}.jpg" alt="${t}: ${i.replace(/-/g, ' ')}" loading="lazy">`).join('')
+    showModal(
+      'Selected Space',
+      `<div class="modal-header">
+         <div>
+           <h2>${t}</h2>
+           <p style="color:var(--mut);margin:0.5rem 0 0">${a}</p>
+         </div>
+         <div class="modal-specs">
+           <div><span>Colour Temp</span><strong>${k}</strong></div>
+           <div><span>CRI</span><strong>${r}</strong></div>
+           <div><span>Luminaires</span><strong>${f}</strong></div>
+         </div>
+       </div>
+       <div class="modal-gallery">` +
+      imgs.map(i => `<img src="images/${i}.jpg" alt="${t}: ${i.replace(/-/g, ' ')}" loading="lazy">`).join('') +
+      `</div>`
     );
     track('space_entered', { project: el.dataset.p });
   };
 });
 
+// Product Specification Modal
 $$('.prod-row').forEach(row => {
   row.onclick = () => {
     const n = row.dataset.name;
@@ -180,7 +163,8 @@ $$('.prod-row').forEach(row => {
           <dt>Dimming</dt><dd>DALI, 0-10V, Triac</dd>
         </dl>
         <p><small>Typical architectural options; exact specs vary by luminaire series.</small></p>`;
-    showDrawer(
+    showModal(
+      'Architectural Fixture',
       `<h2>${n}</h2>${specs}
        <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/60162069971?text=${encodeURIComponent("Hi Nichi Electric, I'd like to enquire about " + n + '.')}">Enquire on WhatsApp</a>`
     );
