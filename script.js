@@ -7,10 +7,10 @@ const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 // Smooth momentum scroll (Lenis)
 let lenis = null;
 if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
+  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
 }
 
-// Ambient light temperature toggle (2700K Warm Gold / 4000K Architectural Cool)
+// 2700K / 4000K toggle
 const setK = k => {
   document.documentElement.dataset.k = k;
   $('#k').textContent = k + 'K';
@@ -32,43 +32,58 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   (function typeLoop() {
     n += d;
     $('#type').textContent = lines[i].slice(0, n);
-    let wait = d > 0 ? 48 : 22;
-    if (n === lines[i].length) { d = -1; wait = 2600; }
+    let wait = d > 0 ? 45 : 20;
+    if (n === lines[i].length) { d = -1; wait = 2500; }
     else if (n === 0) { d = 1; i = (i + 1) % lines.length; }
     setTimeout(typeLoop, wait);
   })();
 }
 
-// Continuous Scroll Loop: Moves Spotlights + Drifts Floating Scatter Images
-const scatterItems = $$('.scatter-item');
-function animateScroll(time) {
+// Kim Gordon clean upward scroll reveals
+const revealEls = $$('.exp-grid, .roman-item, .work-card, .prod-row, .about-layout > div, .contact-layout > *');
+revealEls.forEach(el => el.classList.add('reveal'));
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      io.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.1 });
+revealEls.forEach(el => io.observe(el));
+
+// Scroll-scrubbed marquees & subtle spotlight drift
+const marquees = $$('.marquee-inner');
+const spot = $('.ambient-spot');
+
+function onRaf(time) {
   if (lenis && time) lenis.raf(time);
 
+  const y = window.scrollY;
   const docH = document.documentElement.scrollHeight - window.innerHeight;
-  const scrollP = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
-  document.documentElement.style.setProperty('--scroll-p', scrollP.toFixed(4));
+  const p = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
 
-  if (window.innerWidth > 900) {
-    scatterItems.forEach(item => {
-      const speed = parseFloat(item.dataset.speed || '0');
-      const rect = item.getBoundingClientRect();
-      const offsetFromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
-      item.style.setProperty('--drift', (offsetFromCenter * speed).toFixed(1) + 'px');
-    });
+  if (spot) {
+    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(p * 3.14) * 16).toFixed(1)}vw), ${(p * 42).toFixed(1)}vh, 0)`;
   }
 
-  requestAnimationFrame(animateScroll);
-}
-requestAnimationFrame(animateScroll);
+  marquees.forEach(m => {
+    const dir = Number(m.dataset.dir || -1);
+    const shift = ((y * 0.18) % 420) * dir;
+    m.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+  });
 
-// Smooth anchor scrolling
+  requestAnimationFrame(onRaf);
+}
+requestAnimationFrame(onRaf);
+
+// Smooth anchor links
 $$('a[href^="#"]').forEach(a => {
   a.onclick = e => {
-    const id = a.getAttribute('href');
-    const target = $(id);
+    const target = $(a.getAttribute('href'));
     if (!target) return;
     e.preventDefault();
-    if (id === '#spaces') track('space_entered', { method: 'anchor_click' });
+    if (a.getAttribute('href') === '#projects') track('space_entered', { method: 'anchor_click' });
     if (lenis) lenis.scrollTo(target);
     else target.scrollIntoView({ behavior: 'smooth' });
   };
@@ -123,7 +138,7 @@ $$('[data-p]').forEach(el => {
   };
 });
 
-$$('.index-row').forEach(row => {
+$$('.prod-row').forEach(row => {
   row.onclick = () => {
     const n = row.dataset.name;
     const isSwitch = !row.dataset.beam;
