@@ -4,12 +4,6 @@ const $$ = s => document.querySelectorAll(s);
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
-// Smooth momentum scroll (Lenis)
-let lenis = null;
-if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  lenis = new Lenis({ duration: 1.1, smoothWheel: true });
-}
-
 // 2700K / 4000K toggle
 const setK = k => {
   document.documentElement.dataset.k = k;
@@ -39,33 +33,30 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-// Continuous Scroll-Driven Pop-Up Bubbles + Marquees + Spotlight
-const projectBubbles = $$('.project-bubble');
+// PINNED STAGE: POP EACH CIRCULAR BUBBLE ON SCROLL
+const runway = $('.stage-runway');
+const bubbles = $$('.pop-bubble');
 const marquees = $$('.marquee-inner');
 const spot = $('.ambient-spot');
 
-function onRaf(time) {
-  if (lenis && time) lenis.raf(time);
-
+function updateScroll() {
   const y = window.scrollY;
   const vh = window.innerHeight;
   const docH = document.documentElement.scrollHeight - vh;
-  const p = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+  const pageP = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
 
-  // Each project bubble dynamically inflates/pops forward as it enters the center of your viewport
-  projectBubbles.forEach((b, idx) => {
-    const r = b.getBoundingClientRect();
-    const center = r.top + r.height / 2;
-    const distFromMid = Math.abs(center - vh * 0.52);
-    const proximity = Math.max(0, 1 - distFromMid / (vh * 0.72));
-    const scale = 0.84 + proximity * 0.19; // 0.84 -> 1.03 pop as you scroll through
-    const liftY = (1 - proximity) * 28 * (idx % 2 === 0 ? 1 : -0.6);
-    b.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-    b.style.opacity = (0.45 + proximity * 0.55).toFixed(2);
-  });
+  if (runway) {
+    const scrollable = runway.offsetHeight - vh;
+    const progress = scrollable > 0 ? Math.min(Math.max(y / scrollable, 0), 1) : 0;
+    // Bubble 1 pops immediately at 3% scroll, up to Bubble 7 at 78% scroll
+    bubbles.forEach((b, idx) => {
+      const threshold = 0.03 + idx * 0.12;
+      b.classList.toggle('is-popped', progress >= threshold);
+    });
+  }
 
   if (spot) {
-    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(p * 3.14) * 16).toFixed(1)}vw), ${(p * 42).toFixed(1)}vh, 0)`;
+    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(pageP * 3.14) * 16).toFixed(1)}vw), ${(pageP * 42).toFixed(1)}vh, 0)`;
   }
 
   marquees.forEach(m => {
@@ -73,22 +64,10 @@ function onRaf(time) {
     const shift = ((y * 0.2) % 420) * dir;
     m.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
   });
-
-  requestAnimationFrame(onRaf);
 }
-requestAnimationFrame(onRaf);
 
-// Smooth anchor links
-$$('a[href^="#"]').forEach(a => {
-  a.onclick = e => {
-    const target = $(a.getAttribute('href'));
-    if (!target) return;
-    e.preventDefault();
-    if (a.getAttribute('href') === '#spaces') track('space_entered', { method: 'anchor_click' });
-    if (lenis) lenis.scrollTo(target);
-    else target.scrollIntoView({ behavior: 'smooth' });
-  };
-});
+window.addEventListener('scroll', updateScroll, { passive: true });
+updateScroll();
 
 // Full-Screen Project Gallery Modal
 const P = {
