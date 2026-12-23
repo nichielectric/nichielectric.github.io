@@ -480,8 +480,21 @@ dd { margin: 0; }
 @media (max-width: 860px) {
   .site-header { flex-wrap: wrap; }
   .site-header nav.sites { order: 3; width: 100%; justify-content: space-between; font-size: 0.68rem; gap: 0.6rem; }
-  .side { left: 1.2vw; gap: 0.9rem; font-size: 0.6rem; letter-spacing: 0.12em; }
-  .side a { padding: 0.2rem 0 0.2rem 0.5rem; }
+  /* Phone side bar: a clear solid panel so it doesn't blend into the page */
+  .side {
+    left: 2vw;
+    gap: 0.8rem;
+    padding: 0.9rem 0.55rem;
+    background: rgba(12, 12, 11, 0.94);
+    border: 1px solid var(--a);
+    border-radius: 14px;
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  }
+  .side a { opacity: 0.85; padding: 0.2rem 0 0.2rem 0.5rem; }
+  /* Show the centre of the tavern photo on narrow screens */
+  .tv-stack img { object-position: 58% 50%; }
   .seq-item { width: 40vw; }
   .story-block.right { text-align: left; }
   .roman-row, .prod-columns, .custom-layout, .contact-layout, .two-input, .footer-grid { grid-template-columns: 1fr; }
