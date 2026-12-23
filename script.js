@@ -119,7 +119,7 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
 
 // ---- Highlight the top-bar link for the section on screen (desktop and mobile) ----
 {
-  const links = $$('.site-header nav a[href^="#"]');
+  const links = $$('.side a[href^="#"]');
   const sectionFor = href => document.querySelector(href === '#top' ? '#tavern' : href);
   const pairs = links.map(l => ({ link: l, el: sectionFor(l.getAttribute('href')) })).filter(p => p.el);
   const setOn = link => links.forEach(l => l.classList.toggle('on', l === link));
