@@ -12,10 +12,17 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=5">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2872QBM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+
+  <!-- AMBIENT SCROLL-DRIVEN ARCHITECTURAL SPOTLIGHTS -->
+  <div class="spotlights" aria-hidden="true">
+    <div class="spot spot-1"></div>
+    <div class="spot spot-2"></div>
+    <div class="spot spot-3"></div>
+  </div>
 
   <header class="site-header">
     <a href="#top" class="brand">
@@ -23,97 +30,326 @@
       <span>Nichi Electric</span>
     </a>
     <nav aria-label="Primary">
-      <a href="#spaces">Spaces</a>
-      <a href="#products">Products</a>
-      <a href="#about">About</a>
-      <a href="#trade">Trade</a>
-      <a href="#contact">Contact</a>
+      <a href="#spaces">01. Spaces</a>
+      <a href="#services">02. Services</a>
+      <a href="#products">03. Products</a>
+      <a href="#about">04. About</a>
+      <a href="#contact">05. Contact</a>
     </nav>
     <button id="k" class="pill-btn" aria-label="Switch ambient light temperature">2700K</button>
   </header>
 
   <main>
+    <!-- KIM GORDON EDITORIAL OPENING + STAGGERED FLOATING GALLERY -->
     <section id="top" class="hero">
-      <div class="hero-media" aria-hidden="true"></div>
-      <div class="hero-inner">
-        <p class="eyebrow">Kuala Lumpur · Since 2007</p>
+      <div class="hero-copy">
+        <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
         <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
           <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
         </h1>
-        <p class="hero-sub">Architectural lighting consultancy, specification, and supply across Malaysia.</p>
+        <div class="hero-subrow">
+          <p>We shape environments designed to evoke emotion — consulted, supplied, and installed across Malaysia.</p>
+          <a href="#spaces" class="text-btn" id="enter">Enter the Space ↓</a>
+        </div>
       </div>
-      <div class="hero-footer">
-        <button id="enter" class="scroll-cue">
-          <span class="cue-line"></span>
-          <span>Scroll Down — To Enter The Space</span>
-        </button>
-        <span class="hero-meta">Sri Hartamas · Residential · Hospitality · Retail</span>
+
+      <!-- Staggered Floating Photo Scatter (Drifts at different speeds on scroll) -->
+      <div class="scatter-grid">
+        <figure class="scatter-item s1" data-speed="-0.08" data-p="asiam">
+          <img src="images/black-marble-room-1.jpg" alt="As I Am dining room">
+          <figcaption>As I Am · Bukit Bintang</figcaption>
+        </figure>
+        <figure class="scatter-item s2" data-speed="0.09" data-p="kapten">
+          <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik reception">
+          <figcaption>Kapten Batik · Merdeka 118</figcaption>
+        </figure>
+        <figure class="scatter-item s3" data-speed="-0.05" data-p="steka">
+          <img src="images/wine-wall.jpg" alt="Steka Grill House wine wall">
+          <figcaption>Steka Grill House · Mont Kiara</figcaption>
+        </figure>
+        <figure class="scatter-item s4" data-speed="0.11" data-p="asiam">
+          <img src="images/glow-shelf-detail.jpg" alt="Backlit display shelving">
+          <figcaption>2700K Warm Grazing</figcaption>
+        </figure>
+        <figure class="scatter-item s5" data-speed="-0.07" data-p="kapten">
+          <img src="images/kapten-batik-ceiling.jpg" alt="Linear architectural ceiling lighting">
+          <figcaption>Linear Architectural Runs</figcaption>
+        </figure>
+        <figure class="scatter-item s6" data-speed="0.06" data-p="asiam">
+          <img src="images/open-kitchen-counter.jpg" alt="Backlit stone counter">
+          <figcaption>High-CRI Hospitality</figcaption>
+        </figure>
       </div>
     </section>
 
-    <section id="spaces" class="pinned-spaces" aria-label="Selected Spaces">
-      <div class="spaces-track">
-        <div class="spaces-sticky">
-          <div class="spaces-left">
-            <div class="spaces-header">
-              <span class="eyebrow">Selected Spaces</span>
-              <div class="counter" aria-live="polite">
-                <span id="sp-idx">01</span><span class="sep">/</span><span>03</span>
-              </div>
-            </div>
+    <!-- OVERSIZED MARQUEE DIVIDER -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Consultancy — Illumination — Atmosphere — Craft — </span>
+        <span>Consultancy — Illumination — Atmosphere — Craft — </span>
+      </div>
+    </div>
 
-            <div class="space-copy-stack">
-              <article class="space-copy is-active" data-step="0">
-                <span class="space-tag">Hospitality & F&B · Bukit Bintang</span>
-                <h2>As I Am</h2>
-                <p>Intimate private dining where warm 2700K illumination is drawn directly onto sculptural pendants, marble tables, and backlit display shelving.</p>
-                <button class="text-btn" data-p="asiam">Explore Space & Fixtures →</button>
-              </article>
+    <!-- SELECTED SPACES (ASYMMETRIC EDITORIAL GRID) -->
+    <section id="spaces" class="section-pad">
+      <div class="section-head">
+        <span class="eyebrow">Selected Works</span>
+        <h2>Spaces we have illuminated</h2>
+      </div>
 
-              <article class="space-copy" data-step="1">
-                <span class="space-tag">Retail & Commercial · Merdeka 118</span>
-                <h2>Kapten Batik</h2>
-                <p>High-CRI 3000K architectural accent lighting engineered to bring out intricate batik textile textures across backlit panels and linear ceiling runs.</p>
-                <button class="text-btn" data-p="kapten">Explore Space & Fixtures →</button>
-              </article>
-
-              <article class="space-copy" data-step="2">
-                <span class="space-tag">Hospitality & F&B · Mont Kiara</span>
-                <h2>Steka Grill House</h2>
-                <p>Layered 2700K hospitality warmth framing timber joinery, glowing wine displays, and intimate booth seating without harsh overhead glare.</p>
-                <button class="text-btn" data-p="steka">Explore Space & Fixtures →</button>
-              </article>
-            </div>
-
-            <div class="space-dots" role="tablist" aria-label="Jump to space">
-              <button class="dot is-active" data-jump="0" aria-label="As I Am"></button>
-              <button class="dot" data-jump="1" aria-label="Kapten Batik"></button>
-              <button class="dot" data-jump="2" aria-label="Steka Grill House"></button>
-            </div>
+      <div class="editorial-projects">
+        <article class="proj-card" data-p="asiam">
+          <div class="proj-img">
+            <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang" loading="lazy">
           </div>
-
-          <div class="spaces-right">
-            <button class="visual-frame is-active" data-step="0" data-p="asiam" aria-label="Open As I Am gallery">
-              <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang">
-              <span class="frame-caption">Click to view 5 project photographs</span>
-            </button>
-            <button class="visual-frame" data-step="1" data-p="kapten" aria-label="Open Kapten Batik gallery">
-              <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118" loading="lazy">
-              <span class="frame-caption">Click to view 5 project photographs</span>
-            </button>
-            <button class="visual-frame" data-step="2" data-p="steka" aria-label="Open Steka Grill House gallery">
-              <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara" loading="lazy">
-              <span class="frame-caption">Click to view 2 project photographs</span>
-            </button>
+          <div class="proj-meta">
+            <span class="proj-num">I.</span>
+            <div>
+              <h3>As I Am</h3>
+              <p>Bukit Bintang · Hospitality & F&B · 2700K–3000K</p>
+            </div>
+            <span class="proj-link">View 5 Photos →</span>
           </div>
+        </article>
+
+        <article class="proj-card offset-down" data-p="kapten">
+          <div class="proj-img">
+            <img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, Merdeka 118" loading="lazy">
+          </div>
+          <div class="proj-meta">
+            <span class="proj-num">II.</span>
+            <div>
+              <h3>Kapten Batik</h3>
+              <p>Merdeka 118 · Retail & Commercial · 3000K CRI 95+</p>
+            </div>
+            <span class="proj-link">View 5 Photos →</span>
+          </div>
+        </article>
+
+        <article class="proj-card wide-feature" data-p="steka">
+          <div class="proj-img">
+            <img src="images/booth-seating.jpg" alt="Steka Grill House, Mont Kiara" loading="lazy">
+          </div>
+          <div class="proj-meta">
+            <span class="proj-num">III.</span>
+            <div>
+              <h3>Steka Grill House</h3>
+              <p>Mont Kiara · Hospitality & F&B · 2700K Warm Timber & Wine Display</p>
+            </div>
+            <span class="proj-link">View 2 Photos →</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ROMAN NUMERAL SERVICES (KIM GORDON STYLE) -->
+    <section id="services" class="section-pad alt-surface">
+      <div class="section-head">
+        <span class="eyebrow">A 360-Degree Lighting Consultancy</span>
+        <h2>Design beyond hardware</h2>
+      </div>
+
+      <div class="roman-grid">
+        <div class="roman-card">
+          <span class="roman">I.</span>
+          <h3>Lighting Design & Lux Planning</h3>
+          <p>Beam angle calculation, color temperature layering, and glare control tailored to ceiling heights and interior materials.</p>
+        </div>
+        <div class="roman-card">
+          <span class="roman">II.</span>
+          <h3>Architectural Fixture Supply</h3>
+          <p>Curated high-CRI luminaires tested for DALI, 0-10V, and Triac dimming compatibility before reaching your site.</p>
+        </div>
+        <div class="roman-card">
+          <span class="roman">III.</span>
+          <h3>Switches & Controls</h3>
+          <p>Architectural switches and electrical accessories delivered alongside our sister company, EBS Home Concept.</p>
         </div>
       </div>
     </section>
 
+    <!-- MARQUEE DIVIDER -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track reverse">
+        <span>Luminaires — Optical Control — Architectural Switchgear — </span>
+        <span>Luminaires — Optical Control — Architectural Switchgear — </span>
+      </div>
+    </div>
+
+    <!-- PRODUCTS INDEX -->
     <section id="products" class="section-pad">
-      <div class="sticky-split">
-        <div class="sticky-col">
-          <span class="eyebrow">Architectural Supply</span>
-          <h2>Fixtures & Controls</h2>
-          <p class="lead">Every luminaire is specified for optical control, color rendering, and long-term reliability. Select any category to inspect typical beam angles, CCT, and dimming protocols.</p>
-          <a class="btn solid cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20full%20product%20catalogue%20(PDF)." target="_blank" rel="noopener">Request Full
+      <div class="split-header">
+        <div>
+          <span class="eyebrow">Curated Range</span>
+          <h2>Fixtures & Accessories</h2>
+        </div>
+        <a class="btn solid cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20full%20product%20catalogue%20(PDF)." target="_blank" rel="noopener">Request Full Catalogue (PDF)</a>
+      </div>
+
+      <div class="index-list">
+        <button class="index-row" data-name="Downlights" data-beam="15°–60°">
+          <span class="row-num">01</span>
+          <span class="row-main"><b>Downlights</b><small>Best seller · Recessed, gimbal and trimless, 15°–60°</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Pendant Lights" data-beam="Diffused or directional">
+          <span class="row-num">02</span>
+          <span class="row-main"><b>Pendant Lights</b><small>Sculptural globes and linear drops</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Wall Lights" data-beam="Up-down or wall-wash">
+          <span class="row-num">03</span>
+          <span class="row-main"><b>Wall Lights</b><small>Up-down sconces and wall washers, IP54/IP65</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Ceiling & Surface" data-beam="60° to wide">
+          <span class="row-num">04</span>
+          <span class="row-main"><b>Ceiling & Surface</b><small>Flush and semi-flush minimal profiles</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Linear & Bar Lights" data-beam="Grazing or diffused">
+          <span class="row-num">05</span>
+          <span class="row-main"><b>Linear & Bar Lights</b><small>Architectural extrusions and grazing bars</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Track & Magnetic Systems" data-beam="15°–60°">
+          <span class="row-num">06</span>
+          <span class="row-main"><b>Track & Magnetic Systems</b><small>Modular low-voltage architectural tracks</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Spotlights" data-beam="15°–36°">
+          <span class="row-num">07</span>
+          <span class="row-main"><b>Spotlights</b><small>High-CRI accent and gallery fixtures</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Bollard & Pathway" data-beam="Low glare, wide">
+          <span class="row-num">08</span>
+          <span class="row-main"><b>Bollard & Pathway</b><small>Outdoor landscape, IP65</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Outdoor & Landscape" data-beam="15°–60°">
+          <span class="row-num">09</span>
+          <span class="row-main"><b>Outdoor & Landscape</b><small>In-ground uplights and facade floodlights, IP65</small></span>
+          <span class="row-arrow">Specs →</span>
+        </button>
+        <button class="index-row" data-name="Switches & Accessories" data-beam="">
+          <span class="row-num">10</span>
+          <span class="row-main"><b>Switches & Accessories</b><small>Architectural switches from our sister company, EBS Home Concept</small></span>
+          <span class="row-arrow">Details →</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ABOUT US (EDITORIAL SPLIT) -->
+    <section id="about" class="section-pad alt-surface">
+      <div class="about-grid">
+        <div class="about-left">
+          <span class="eyebrow">Our Story</span>
+          <h2>Built from the ground up on honest advice and technical precision.</h2>
+          <ul class="miles">
+            <li><span>Founded</span><strong>2007</strong></li>
+            <li><span>Showroom</span><strong>Sri Hartamas, KL</strong></li>
+            <li><span>Sister Brand</span><strong>EBS Home Concept</strong></li>
+          </ul>
+        </div>
+        <div class="about-right">
+          <p>Nichi Electric didn’t start with investors or a fancy showroom. It started with our founder, the eldest daughter in a working-class Chinese family with very little, working from a young age to help put food on the table and support her younger siblings.</p>
+          <p>That grit took her from Malaysia to earning a business degree in Japan and studying in the UK, before bringing her back to Kuala Lumpur with a sharp eye for detail. She started out on dusty construction sites selling architectural switches, and quickly realized that even the best interior looks flat if the lighting is wrong. So in 2007, she founded Nichi Electric to fix that.</p>
+          <p>Nearly two decades later, we still run things the same way: <strong>we care more about how your space looks when the lights switch on than making a quick sale.</strong> If a fixture won't work for your ceiling height or mood, we’ll tell you straight. Alongside our sister company, EBS Home Concept, we deliver lighting schemes and switches that we genuinely stand behind.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRADE PARTNERS -->
+    <section id="trade" class="section-pad">
+      <div class="trade-band">
+        <div>
+          <span class="eyebrow">Trade & Specification</span>
+          <h2>For Interior Designers, Architects & Contractors</h2>
+          <p class="lead">IES & photometric files, lux-level planning, DALI & Triac testing, on-site sample mockups, and dedicated trade pricing.</p>
+        </div>
+        <a class="btn solid cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20trade%20spec%20pack." target="_blank" rel="noopener">Request the Trade Spec Pack</a>
+      </div>
+    </section>
+
+    <!-- CONTACT & SHOWROOM -->
+    <section id="contact" class="section-pad alt-surface">
+      <div class="contact-grid">
+        <div>
+          <span class="eyebrow">Let's Get Started</span>
+          <h2>Tell us about your space</h2>
+          <p class="lead">Whether you are planning a private residence, restaurant, or commercial retail fit-out, share your floor plan or ideas with our team.</p>
+          <div class="btn-row">
+            <a class="btn solid" href="https://wa.me/60162069971?text=I%27d%20like%20to%20book%20a%20lighting%20demo." target="_blank" rel="noopener">Book a Lighting Demo</a>
+            <a id="map" class="btn" href="https://www.google.com/maps/search/?api=1&query=Nichi+Electric+Plaza+Damas+Sri+Hartamas" target="_blank" rel="noopener">Get Directions</a>
+          </div>
+        </div>
+
+        <form id="f" action="https://formspree.io/f/mwlkpana" method="POST">
+          <label>Name<input name="name" required placeholder="Your name"></label>
+          <div class="form-row">
+            <label>Email<input name="email" type="email" required placeholder="you@company.com"></label>
+            <label>Phone<input name="phone" type="tel" placeholder="+60"></label>
+          </div>
+          <label>Inquiry Role
+            <select name="role">
+              <option>Homeowner</option>
+              <option>Interior Designer / Architect</option>
+              <option>M&E Contractor</option>
+              <option>Commercial / F&B Owner</option>
+            </select>
+          </label>
+          <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your project..."></textarea></label>
+          <div class="btn-row">
+            <button class="btn solid" type="submit">Send Enquiry</button>
+            <button class="btn" type="button" id="via">Send via WhatsApp Instead</button>
+          </div>
+          <p id="status" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- KIM GORDON 4-COLUMN ARCHITECTURAL FOOTER -->
+  <footer class="site-footer">
+    <div>
+      <span class="foot-head">Sitemap</span>
+      <a href="#top">Home</a>
+      <a href="#spaces">Spaces</a>
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+    </div>
+    <div>
+      <span class="foot-head">Follow</span>
+      <a href="https://www.instagram.com/nichielectric/" target="_blank" rel="noopener">Instagram (@nichielectric)</a>
+      <span>EBS Home Concept Sdn Bhd</span>
+    </div>
+    <div>
+      <span class="foot-head">Sri Hartamas Showroom</span>
+      <p>Block D-0-4, Plaza Damas<br>No. 60 Jalan Sri Hartamas 1<br>50480 Kuala Lumpur</p>
+      <!-- TODO: add real opening hours -->
+      <small>Visits by appointment</small>
+    </div>
+    <div>
+      <span class="foot-head">Contact</span>
+      <a href="tel:+60162069971">016-206 9971 (Mang Ling)</a>
+      <a href="tel:+60362012877">03-6201 2877 (Office)</a>
+      <a href="mailto:ebshome@yahoo.com">ebshome@yahoo.com</a>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/60162069971?text=Hi%20Nichi%20Electric%2C%20I%27d%20like%20to%20enquire%20about%20lighting%20for%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
+
+  <dialog id="d" aria-label="Details">
+    <div class="dialog-top">
+      <span class="eyebrow">Specification & Gallery</span>
+      <button id="x" class="pill-btn">Close ×</button>
+    </div>
+    <div id="body"></div>
+  </dialog>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="script.js?v=6"></script>
+</body>
+</html>
