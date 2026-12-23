@@ -71,6 +71,14 @@ if (reduce) {
   let started = false;
   // Typing starts when the headline scrolls into view (see initTavern)
   window.startType = () => { if (!started) { started = true; typeOnce(); } };
+  // Start on the first real scroll down the page
+  const kick = () => {
+    if (window.scrollY > 40) {
+      window.startType();
+      removeEventListener('scroll', kick);
+    }
+  };
+  addEventListener('scroll', kick, { passive: true });
 }
 
 // ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
@@ -303,7 +311,7 @@ function initMotion() {
 // Tavern opening: the photo opens up as you scroll, then the headline types in
 function initTavern() {
   if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
-    if (window.startType) window.startType();
+    if (reduce && window.startType) window.startType();
     return;
   }
   const tl = gsap.timeline({
@@ -328,12 +336,10 @@ function initTavern() {
     .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
     .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
 
-  // Headline types over the photo once the page has settled
-  setTimeout(() => window.startType && window.startType(), 700);
   // Headline fades in as the room opens, and out as the room ends
   gsap.to('.tv-title', {
     opacity: 0, y: -40, ease: 'none',
-    scrollTrigger: { trigger: '#tavern', start: 'bottom 80%', end: 'bottom 40%', scrub: true }
+    scrollTrigger: { trigger: '#tavern', start: 'bottom 60%', end: 'bottom 30%', scrub: true }
   });
 }
 
