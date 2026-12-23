@@ -336,7 +336,8 @@ function initTavern() {
       if (!vid.seeking && Math.abs(vid.currentTime - t) > 0.02) vid.currentTime = t;
     });
   }
-  tl.fromTo('.tv-photo', { scale: 1.12 }, { scale: 1, ease: 'none', duration: 3 }, 0)
+  // No zoom on the picture, so it stays as sharp as its source
+  tl
     .to('.tv-dark', { opacity: 0, ease: 'none', duration: 2.4 }, 0.2)
     .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
     .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
