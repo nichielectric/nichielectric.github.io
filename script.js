@@ -1,6 +1,8 @@
 const $ = s => document.querySelector(s);
-const $$ = s => document.querySelectorAll(s);
+const $$ = s => [...document.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+// Analytics
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
@@ -17,117 +19,191 @@ $('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '40
 
 // Typewriter headline: types letter by letter once, then stops
 const headline = 'Lighting designed to create atmosphere and delight.';
+const heroTitle = $('.hero-title');
 const typeEl = $('#type');
-if (typeEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+if (reduce) {
+  typeEl.textContent = headline;
+  heroTitle.classList.add('typed-done');
+} else {
   typeEl.textContent = '';
   let n = 0;
   (function typeOnce() {
     n++;
     typeEl.textContent = headline.slice(0, n);
-    if (n < headline.length) {
-      setTimeout(typeOnce, 45);
-    } else {
-      document.querySelector('.hero-title').classList.add('typed-done');
-    }
+    if (n < headline.length) setTimeout(typeOnce, 45);
+    else heroTitle.classList.add('typed-done');
   })();
 }
 
-// PINNED STAGE: POP EACH CIRCULAR BUBBLE ON SCROLL
-const runway = $('.stage-runway');
-const bubbles = $$('.pop-bubble');
-const marquees = $$('.marquee-inner');
-const spot = $('.ambient-spot');
+// Smooth scrolling (Lenis) + scroll animations (GSAP / ScrollTrigger)
+// If the CDN scripts fail to load, the page still works with normal scrolling.
+const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
+let lenis = null;
 
-function updateScroll() {
-  const y = window.scrollY;
-  const vh = window.innerHeight;
-  const docH = document.documentElement.scrollHeight - vh;
-  const pageP = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
 
-  if (runway) {
-    const scrollable = runway.offsetHeight - vh;
-    const progress = scrollable > 0 ? Math.min(Math.max(y / scrollable, 0), 1) : 0;
-    // Bubble 1 pops immediately at 3% scroll, up to Bubble 7 at 78% scroll
-    bubbles.forEach((b, idx) => {
-      const threshold = 0.03 + idx * 0.12;
-      b.classList.toggle('is-popped', progress >= threshold);
+if (hasGSAP && typeof Lenis !== 'undefined' && !reduce) {
+  lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(time => lenis.raf(time * 1000));
+  gsap.ticker.lagSmoothing(0);
+
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const target = id.length > 1 ? document.querySelector(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    lenis.scrollTo(target, { offset: -56 });
+  }));
+}
+
+const bubbles = $$('.bubble');
+
+if (hasGSAP && !reduce) {
+  // Warm spotlight drifts as you scroll the page
+  gsap.to('.ambient-spot', {
+    x: '16vw',
+    y: '40vh',
+    ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
+  });
+
+  // Hero stage: pinned while the bubbles pop in one by one with an elastic scrub
+  const stageTl = gsap.timeline({
+    scrollTrigger: { trigger: '#top', start: 'top top', end: '+=200%', pin: true, scrub: 0.8 }
+  });
+  bubbles.forEach((b, i) => {
+    stageTl.fromTo(b,
+      { scale: 0, opacity: 0 },
+      { scale: 1, opacity: 1, duration: 1, ease: 'back.out(1.8)' },
+      i * 0.9
+    );
+  });
+
+  // Scrubbed marquee dividers, sliding in opposite directions
+  $$('.marquee-track').forEach((m, i) => {
+    const from = i % 2 ? { xPercent: -50 } : { xPercent: 0 };
+    const to = i % 2 ? { xPercent: 0 } : { xPercent: -50 };
+    gsap.fromTo(m, from, {
+      ...to,
+      ease: 'none',
+      scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
     });
-  }
+  });
 
-  if (spot) {
-    spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(pageP * 3.14) * 16).toFixed(1)}vw), ${(pageP * 42).toFixed(1)}vh, 0)`;
-  }
-
-  marquees.forEach(m => {
-    const dir = Number(m.dataset.dir || -1);
-    const shift = ((y * 0.2) % 420) * dir;
-    m.style.transform = `translate3d(${shift.toFixed(1)}px, 0, 0)`;
+  // Editorial reveals
+  gsap.utils.toArray('.roman-item, .prod-row').forEach(el => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
   });
 }
 
-window.addEventListener('scroll', updateScroll, { passive: true });
-updateScroll();
-
-// Full-Screen Project Gallery Modal
-const P = {
-  asiam: [
-    'As I Am, Bukit Bintang',
-    'Intimate dining, with light drawn to the table and textured surfaces.',
-    '2700K–3000K',
-    '95+',
-    'Sculptural pendants, LED strips, backlit stone counter',
-    ['red-dining-room', 'glow-shelf-detail', 'black-marble-room-1', 'black-marble-room-2', 'open-kitchen-counter']
-  ],
-  kapten: [
-    'Kapten Batik, Merdeka 118',
-    'Retail display where the backlit shelving and batik pattern lead the eye.',
-    '3000K',
-    '95+',
-    'Backlit panels and shelving, linear LED ceiling strips',
-    ['kapten-batik-reception', 'kapten-batik-shelving-1', 'kapten-batik-shelving-2', 'kapten-batik-ceiling', 'kapten-batik-display-cabinet']
-  ],
-  steka: [
-    'Steka Grill House, Mont Kiara',
-    'Warm dining atmosphere around timber and wine display.',
-    '2700K',
-    '95+',
-    'Backlit wine wall, wall sconces',
-    ['wine-wall', 'booth-seating']
-  ]
-};
-
-const showModal = (tag, html) => {
-  $('#modal-tag').textContent = tag;
-  $('#body').innerHTML = html;
-  $('#d').showModal();
-  $('#d').scrollTop = 0;
-};
-
-$$('[data-p]').forEach(el => {
-  el.onclick = () => {
-    const [t, a, k, r, f, imgs] = P[el.dataset.p];
-    showModal(
-      'Selected Space',
-      `<div class="modal-header">
-         <div>
-           <h2>${t}</h2>
-           <p style="color:var(--mut);margin:0.5rem 0 0">${a}</p>
-         </div>
-         <div class="modal-specs">
-           <div><span>Colour Temp</span><strong>${k}</strong></div>
-           <div><span>CRI</span><strong>${r}</strong></div>
-           <div><span>Luminaires</span><strong>${f}</strong></div>
-         </div>
-       </div>
-       <div class="modal-gallery">` +
-      imgs.map(i => `<img src="images/${i}.jpg" alt="${t}: ${i.replace(/-/g, ' ')}" loading="lazy">`).join('') +
-      `</div>`
-    );
-    track('space_entered', { project: el.dataset.p });
-  };
+// Magnetic hover on each bubble
+bubbles.forEach(b => {
+  const orb = b.querySelector('.orb');
+  if (!hasGSAP || reduce) return;
+  b.addEventListener('pointermove', e => {
+    const r = b.getBoundingClientRect();
+    const dx = (e.clientX - (r.left + r.width / 2)) / r.width;
+    const dy = (e.clientY - (r.top + r.height / 2)) / r.height;
+    gsap.to(orb, { x: dx * 14, y: dy * 14, duration: 0.4, ease: 'power3.out' });
+  });
+  b.addEventListener('pointerleave', () => {
+    gsap.to(orb, { x: 0, y: 0, duration: 0.8, ease: 'elastic.out(1, 0.4)' });
+  });
 });
 
-// Product Specification Modal
+// Project data for the gallery
+const P = {
+  asiam: {
+    name: 'As I Am',
+    loc: 'Bukit Bintang',
+    desc: 'Intimate dining, with light drawn to the table and textured surfaces.',
+    cct: '2700K–3000K',
+    cri: '95+',
+    fixtures: 'Sculptural pendants, LED strips, backlit stone counter',
+    imgs: ['red-dining-room', 'glow-shelf-detail', 'black-marble-room-1', 'black-marble-room-2', 'open-kitchen-counter']
+  },
+  kapten: {
+    name: 'Kapten Batik',
+    loc: 'Merdeka 118',
+    desc: 'Retail display where the backlit shelving and batik pattern lead the eye.',
+    cct: '3000K',
+    cri: '95+',
+    fixtures: 'Backlit panels and shelving, linear LED ceiling strips',
+    imgs: ['kapten-batik-reception', 'kapten-batik-shelving-1', 'kapten-batik-shelving-2', 'kapten-batik-ceiling', 'kapten-batik-display-cabinet']
+  },
+  steka: {
+    name: 'Steka Grill House',
+    loc: 'Mont Kiara',
+    desc: 'Warm dining atmosphere around timber and wine display.',
+    cct: '2700K',
+    cri: '95+',
+    fixtures: 'Backlit wine wall, wall sconces',
+    imgs: ['wine-wall', 'booth-seating']
+  }
+};
+
+// Full-screen project gallery: photos pop in as circular bubbles while you scroll
+const gal = $('#gallery');
+const galTrack = $('#g-track');
+let galTriggers = [];
+
+function openGallery(key) {
+  const p = P[key];
+  $('#g-title').textContent = p.name;
+  $('#g-desc').textContent = p.loc + ' · ' + p.desc;
+  $('#g-specs').innerHTML =
+    `<div><span>Colour Temp</span><strong>${p.cct}</strong></div>` +
+    `<div><span>CRI</span><strong>${p.cri}</strong></div>` +
+    `<div><span>Fixtures</span><strong>${p.fixtures}</strong></div>`;
+
+  galTrack.innerHTML = p.imgs.map((img, i) =>
+    `<figure class="g-item ${i % 2 ? 'right' : 'left'}">
+       <div class="g-orb"><img src="images/${img}.jpg" alt="${p.name}: ${img.replace(/-/g, ' ')}" loading="lazy"></div>
+     </figure>`
+  ).join('');
+
+  gal.showModal();
+  gal.scrollTop = 0;
+  if (lenis) lenis.stop();
+
+  if (hasGSAP && !reduce) {
+    $$('.g-item').forEach(item => {
+      const tween = gsap.from(item.querySelector('.g-orb'), {
+        scale: 0.4,
+        opacity: 0,
+        duration: 1,
+        ease: 'back.out(1.5)',
+        scrollTrigger: { trigger: item, scroller: gal, start: 'top 90%', end: 'top 45%', scrub: 0.6 }
+      });
+      galTriggers.push(tween.scrollTrigger);
+    });
+    // Images load lazily, so recalculate positions as each one arrives
+    $$('#g-track img').forEach(img => img.addEventListener('load', () => ScrollTrigger.refresh()));
+  }
+}
+
+function cleanupGallery() {
+  galTriggers.forEach(t => t.kill());
+  galTriggers = [];
+  if (lenis) lenis.start();
+}
+
+gal.addEventListener('close', cleanupGallery);
+$('#gx').onclick = () => gal.close();
+
+bubbles.forEach(b => b.addEventListener('click', () => openGallery(b.dataset.p)));
+
+// Product specification modal
+const specModal = $('#d');
+const specBody = $('#body');
+
 $$('.prod-row').forEach(row => {
   row.onclick = () => {
     const n = row.dataset.name;
@@ -135,24 +211,24 @@ $$('.prod-row').forEach(row => {
     const specs = isSwitch
       ? '<p>Architectural switches and electrical accessories from our sister company, EBS Home Concept. Message us for plate finishes and gang configurations.</p>'
       : `<dl>
-          <dt>Beam angle</dt><dd>${row.dataset.beam}</dd>
-          <dt>CCT</dt><dd>2700K / 3000K / 4000K</dd>
-          <dt>CRI</dt><dd>90+ / 95+</dd>
-          <dt>Dimming</dt><dd>DALI, 0-10V, Triac</dd>
-        </dl>
-        <p><small>Typical architectural options; exact specs vary by luminaire series.</small></p>`;
-    showModal(
-      'Architectural Fixture',
-      `<h2>${n}</h2>${specs}
-       <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/60162069971?text=${encodeURIComponent("Hi Nichi Electric, I'd like to enquire about " + n + '.')}">Enquire on WhatsApp</a>`
-    );
+           <dt>Beam angle</dt><dd>${row.dataset.beam}</dd>
+           <dt>CCT</dt><dd>2700K / 3000K / 4000K</dd>
+           <dt>CRI</dt><dd>90+ / 95+</dd>
+           <dt>Dimming</dt><dd>DALI, 0-10V, Triac</dd>
+         </dl>
+         <p><small>Typical architectural options; exact specs vary by luminaire series.</small></p>`;
+    specBody.innerHTML = `<p class="eyebrow">Architectural Fixture</p><h2>${n}</h2>${specs}
+      <a class="btn solid" target="_blank" rel="noopener" href="https://wa.me/60162069971?text=${encodeURIComponent("Hi Nichi Electric, I'd like to enquire about " + n + '.')}">Enquire on WhatsApp</a>`;
+    specModal.showModal();
+    if (lenis) lenis.stop();
+    track('product_viewed', { product: n });
   };
 });
 
-$('#x').onclick = () => $('#d').close();
-$('#d').onclick = e => { if (e.target.id === 'd') e.target.close(); };
+specModal.addEventListener('close', () => { if (lenis) lenis.start(); });
+$('#x').onclick = () => specModal.close();
 
-// Analytics & Form
+// Analytics for links
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
@@ -163,6 +239,7 @@ document.addEventListener('click', e => {
   }
 });
 
+// Enquiry form: Formspree first, WhatsApp as the fallback
 const f = $('#f');
 const openWA = m => window.open('https://wa.me/60162069971?text=' + encodeURIComponent(m), '_blank', 'noopener');
 
