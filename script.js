@@ -61,13 +61,16 @@ if (reduce) {
 } else {
   typeEl.textContent = '';
   let n = 0;
-  (function typeOnce() {
+  const typeOnce = () => {
     n++;
     typeEl.textContent = headline.slice(0, n);
     // A short pause after each finished word, then quick letters
     if (n < headline.length) setTimeout(typeOnce, headline[n - 1] === ' ' ? 260 : 60);
     else heroTitle.classList.add('typed-done');
-  })();
+  };
+  let started = false;
+  // Typing starts when the headline scrolls into view (see initTavern)
+  window.startType = () => { if (!started) { started = true; typeOnce(); } };
 }
 
 // ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
@@ -297,18 +300,32 @@ function initMotion() {
   });
 }
 
-// Tavern opening: the room lights up as you scroll, then the page moves into the story
+// Tavern opening: the photo opens up as you scroll, then the headline types in
 function initTavern() {
-  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+  if (reduce || typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') {
+    if (window.startType) window.startType();
+    return;
+  }
   const tl = gsap.timeline({
     scrollTrigger: { trigger: '#tavern', start: 'top top', end: 'bottom bottom', scrub: 1 }
   });
-  tl.to('.tv-dark', { opacity: 0, duration: 2, ease: 'none' }, 0)
-    .to('.tv-lamp', { opacity: 1, duration: 1, stagger: 0.8, ease: 'power1.out' }, 0.4)
-    .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.6)
-    .to('.tv-wall', { yPercent: -4, ease: 'none', duration: 4 }, 0)
-    .to('.tv-shelves', { yPercent: -8, ease: 'none', duration: 4 }, 0)
-    .to('.tv-counter', { yPercent: 6, ease: 'none', duration: 4 }, 0);
+  tl.fromTo('.tv-photo', { scale: 1.3 }, { scale: 1, ease: 'none', duration: 3 }, 0)
+    .to('.tv-dark', { opacity: 0, ease: 'none', duration: 2.4 }, 0.2)
+    .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
+    .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
+
+  // Headline types once it reaches the middle of the screen
+  ScrollTrigger.create({
+    trigger: '#top',
+    start: 'top 70%',
+    once: true,
+    onEnter: () => window.startType && window.startType()
+  });
+  // Hero text fades up into place as it arrives
+  gsap.fromTo('.hero-center', { opacity: 0, y: 60 }, {
+    opacity: 1, y: 0,
+    scrollTrigger: { trigger: '#top', start: 'top 95%', end: 'top 35%', scrub: true }
+  });
 }
 
 // Embers: a few dozen warm specks drifting upward, colour read from the temperature theme
