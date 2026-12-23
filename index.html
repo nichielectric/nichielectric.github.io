@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=10">
+  <link rel="stylesheet" href="styles.css?v=11">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2872QBM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -26,7 +26,7 @@
     </a>
     <nav aria-label="Primary">
       <a href="#top">01. Home</a>
-      <a href="#spaces">02. Spaces</a>
+      <a href="#projects">02. Spaces</a>
       <a href="#services">03. Services</a>
       <a href="#products">04. Products</a>
       <a href="#about">05. About</a>
@@ -36,104 +36,52 @@
   </header>
 
   <main>
-    <!-- HERO STATEMENT -->
-    <section id="top" class="hero">
-      <div class="container">
-        <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
-        <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
-          <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
-        </h1>
-        <div class="hero-bar">
-          <p>Scroll down to reveal our illuminated spaces. Click any project bubble to open its full gallery.</p>
-          <a href="#spaces" class="line-link">Explore Spaces ↓</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- KIM GORDON SCROLL-POP PROJECT BUBBLES -->
-    <section id="spaces" class="bubble-field">
-      <div class="container">
-        <div class="field-header">
-          <span class="eyebrow">Selected Spaces</span>
-          <h2>Spaces designed to evoke emotion</h2>
+    <!-- PINNED 100VH STAGE: CIRCULAR PROJECT BUBBLES POP UP AS YOU SCROLL -->
+    <section id="top" class="stage-runway">
+      <div class="stage-viewport">
+        <div class="stage-center">
+          <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
+          <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
+            <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
+          </h1>
+          <p class="stage-hint">Scroll down to pop open each illuminated space ↓</p>
         </div>
 
-        <div class="bubble-canvas">
-          <!-- Project Bubble 1 -->
-          <button class="project-bubble pb-1" data-p="asiam" aria-label="Open As I Am project gallery">
-            <div class="bubble-media">
-              <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang">
-              <span class="bubble-pill">View 5 Photos ↗</span>
-            </div>
-            <div class="bubble-meta">
-              <span class="b-num">01</span>
-              <div>
-                <h3>As I Am</h3>
-                <p>Bukit Bintang · Hospitality & F&B · 2700K–3000K</p>
-              </div>
-            </div>
-          </button>
+        <!-- Circular / Oval Bubbles that pop from scale(0) to scale(1) on scroll -->
+        <button class="pop-bubble pos-1" data-step="1" data-p="asiam" aria-label="As I Am">
+          <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang">
+          <span>As I Am</span>
+        </button>
 
-          <!-- Project Bubble 2 -->
-          <button class="project-bubble pb-2" data-p="kapten" aria-label="Open Kapten Batik project gallery">
-            <div class="bubble-media">
-              <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118">
-              <span class="bubble-pill">View 5 Photos ↗</span>
-            </div>
-            <div class="bubble-meta">
-              <span class="b-num">02</span>
-              <div>
-                <h3>Kapten Batik</h3>
-                <p>Merdeka 118 · Retail & Commercial · 3000K CRI 95+</p>
-              </div>
-            </div>
-          </button>
+        <button class="pop-bubble pos-2" data-step="2" data-p="kapten" aria-label="Kapten Batik">
+          <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118">
+          <span>Kapten Batik</span>
+        </button>
 
-          <!-- Project Bubble 3 -->
-          <button class="project-bubble pb-3" data-p="steka" aria-label="Open Steka Grill House project gallery">
-            <div class="bubble-media">
-              <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara">
-              <span class="bubble-pill">View 2 Photos ↗</span>
-            </div>
-            <div class="bubble-meta">
-              <span class="b-num">03</span>
-              <div>
-                <h3>Steka Grill House</h3>
-                <p>Mont Kiara · Hospitality & F&B · 2700K Warm Timber</p>
-              </div>
-            </div>
-          </button>
+        <button class="pop-bubble pos-3" data-step="3" data-p="steka" aria-label="Steka Grill House">
+          <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara">
+          <span>Steka Grill House</span>
+        </button>
 
-          <!-- Project Bubble 4 (Detail Spotlight) -->
-          <button class="project-bubble pb-4" data-p="asiam" aria-label="Open As I Am architectural details">
-            <div class="bubble-media">
-              <img src="images/black-marble-room-1.jpg" alt="As I Am private marble dining">
-              <span class="bubble-pill">Open Gallery ↗</span>
-            </div>
-            <div class="bubble-meta">
-              <span class="b-num">04</span>
-              <div>
-                <h3>As I Am — Private Suites</h3>
-                <p>Sculptural Pendants & Backlit Stone · CRI 95+</p>
-              </div>
-            </div>
-          </button>
+        <button class="pop-bubble pos-4" data-step="4" data-p="asiam" aria-label="As I Am Private Dining">
+          <img src="images/black-marble-room-1.jpg" alt="Private marble dining">
+          <span>Private Dining</span>
+        </button>
 
-          <!-- Project Bubble 5 (Detail Spotlight) -->
-          <button class="project-bubble pb-5" data-p="kapten" aria-label="Open Kapten Batik shelving gallery">
-            <div class="bubble-media">
-              <img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik illuminated shelving">
-              <span class="bubble-pill">Open Gallery ↗</span>
-            </div>
-            <div class="bubble-meta">
-              <span class="b-num">05</span>
-              <div>
-                <h3>Kapten Batik — Display Optics</h3>
-                <p>Backlit Panels & Linear Architectural Runs</p>
-              </div>
-            </div>
-          </button>
-        </div>
+        <button class="pop-bubble pos-5" data-step="5" data-p="kapten" aria-label="Kapten Batik Shelving">
+          <img src="images/kapten-batik-shelving-1.jpg" alt="Backlit retail shelving">
+          <span>Backlit Retail</span>
+        </button>
+
+        <button class="pop-bubble pos-6" data-step="6" data-p="steka" aria-label="Steka Booth Seating">
+          <img src="images/booth-seating.jpg" alt="Warm hospitality booth">
+          <span>2700K Hospitality</span>
+        </button>
+
+        <button class="pop-bubble pos-7" data-step="7" data-p="asiam" aria-label="Backlit Stone Counter">
+          <img src="images/open-kitchen-counter.jpg" alt="Backlit stone counter">
+          <span>Stone Grazing</span>
+        </button>
       </div>
     </section>
 
@@ -142,8 +90,62 @@
       <div class="marquee-inner" data-dir="-1">Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination —</div>
     </div>
 
+    <!-- 02. SELECTED SPACES -->
+    <section id="projects" class="section-band alt-bg">
+      <div class="container">
+        <div class="band-head split-head">
+          <div>
+            <span class="eyebrow">Selected Spaces</span>
+            <h2>Spaces we have illuminated</h2>
+          </div>
+          <span class="muted-small">Click any project to view full photography & specs</span>
+        </div>
+
+        <div class="works-grid">
+          <article class="work-card" data-p="asiam">
+            <div class="work-media">
+              <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang" loading="lazy">
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>As I Am</h3>
+                <p>Bukit Bintang · Hospitality & F&B · 2700K–3000K</p>
+              </div>
+              <span>View 5 Photos →</span>
+            </div>
+          </article>
+
+          <article class="work-card" data-p="kapten">
+            <div class="work-media">
+              <img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, Merdeka 118" loading="lazy">
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Kapten Batik</h3>
+                <p>Merdeka 118 · Retail & Commercial · 3000K CRI 95+</p>
+              </div>
+              <span>View 5 Photos →</span>
+            </div>
+          </article>
+
+          <article class="work-card" data-p="steka">
+            <div class="work-media">
+              <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara" loading="lazy">
+            </div>
+            <div class="work-info">
+              <div>
+                <h3>Steka Grill House</h3>
+                <p>Mont Kiara · Hospitality & F&B · 2700K Warm Timber</p>
+              </div>
+              <span>View 2 Photos →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- 03. SERVICES: ROMAN NUMERALS I, II, III -->
-    <section id="services" class="section-band alt-bg">
+    <section id="services" class="section-band">
       <div class="container">
         <div class="band-head">
           <span class="eyebrow">Services</span>
@@ -170,7 +172,7 @@
     </section>
 
     <!-- 04. PRODUCTS INDEX -->
-    <section id="products" class="section-band">
+    <section id="products" class="section-band alt-bg">
       <div class="container">
         <div class="band-head split-head">
           <div>
@@ -236,7 +238,7 @@
     </section>
 
     <!-- 05. ABOUT US & TRADE -->
-    <section id="about" class="section-band alt-bg">
+    <section id="about" class="section-band">
       <div class="container about-layout">
         <div>
           <span class="eyebrow">Our Story</span>
@@ -262,7 +264,7 @@
     </section>
 
     <!-- 06. LET'S GET STARTED -->
-    <section id="contact" class="section-band">
+    <section id="contact" class="section-band alt-bg">
       <div class="container contact-layout">
         <div class="contact-visual">
           <span class="eyebrow">Let's Get Started</span>
@@ -305,7 +307,7 @@
       <div>
         <span class="foot-head">Sitemap</span>
         <a href="#top">Home</a>
-        <a href="#spaces">Spaces</a>
+        <a href="#projects">Spaces</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
@@ -317,33 +319,4 @@
       </div>
       <div>
         <span class="foot-head">Showroom</span>
-        <p>Block D-0-4, Plaza Damas<br>No. 60 Jalan Sri Hartamas 1<br>50480 Kuala Lumpur</p>
-        <!-- TODO: add real opening hours -->
-        <small>By appointment</small>
-      </div>
-      <div>
-        <span class="foot-head">Contact</span>
-        <a href="tel:+60162069971">016-206 9971 (Mang Ling)</a>
-        <a href="tel:+60362012877">03-6201 2877 (Office)</a>
-        <a href="mailto:ebshome@yahoo.com">ebshome@yahoo.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <a class="wa" href="https://wa.me/60162069971?text=Hi%20Nichi%20Electric%2C%20I%27d%20like%20to%20enquire%20about%20lighting%20for%20a%20project." target="_blank" rel="noopener">WhatsApp</a>
-
-  <!-- FULL-SCREEN PROJECT & SPEC MODAL -->
-  <dialog id="d" class="fullscreen-modal" aria-label="Project Gallery">
-    <div class="modal-shell">
-      <div class="modal-top">
-        <span class="eyebrow" id="modal-tag">Project Gallery</span>
-        <button id="x" class="pill-btn">Close ×</button>
-      </div>
-      <div id="body" class="modal-content"></div>
-    </div>
-  </dialog>
-
-  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="script.js?v=10"></script>
-</body>
-</html>
+        <p>Block D-0-4, Plaza Damas
