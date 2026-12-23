@@ -336,8 +336,8 @@ function initTavern() {
       if (!vid.seeking && Math.abs(vid.currentTime - t) > 0.02) vid.currentTime = t;
     });
   }
-  // No zoom on the picture, so it stays as sharp as its source
-  tl
+  // Camera moves forward into the room toward the bar as the lights come on
+  tl.fromTo('.tv-photo', { scale: 1 }, { scale: 1.25, ease: 'none', duration: 3 }, 0)
     .to('.tv-dark', { opacity: 0, ease: 'none', duration: 2.4 }, 0.2)
     .to('.tv-cue', { opacity: 0, duration: 0.6 }, 0.4)
     .to('.tv-photo', { yPercent: -10, ease: 'none', duration: 2 }, 3);
