@@ -266,15 +266,24 @@ header, main, footer { position: relative; z-index: 1; }
   gap: 2rem;
 }
 .story-block.right { align-items: flex-end; text-align: right; }
-.story-block .tag { font-size: 0.85rem; }
-.story-text { margin: 0; max-width: 62rem; color: var(--mut); font-size: clamp(1.15rem, 1.9vw, 1.7rem); line-height: 1.6; }
+.story-block .tag { font-size: 0.95rem; }
+/* Checkpoint box: a clear framed stop in the scroll */
+.story-box {
+  min-height: 0;
+  padding: clamp(2.5rem, 6vw, 6rem) clamp(1.5rem, 5vw, 5rem);
+  background: var(--bg-alt);
+  border: 1px solid var(--a);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
+}
+.story-box .story-text { color: var(--fg); opacity: 0.88; }
+.story-text { margin: 0; max-width: 62rem; color: var(--fg); opacity: 0.88; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.5; }
 .story-block.right .story-text { margin-left: auto; }
 .story-text strong { color: var(--fg); font-weight: 500; }
 .pull {
   margin: 0;
   max-width: 16ch;
-  font-size: clamp(3rem, 7.4vw, 7rem);
-  line-height: 1;
+  font-size: clamp(2.6rem, 5.2vw, 4.6rem);
+  line-height: 1.02;
   color: var(--fg);
 }
 .story-block.right .pull { margin-left: auto; }

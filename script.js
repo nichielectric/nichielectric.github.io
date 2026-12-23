@@ -72,8 +72,8 @@ if (reduce) {
 // ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
 $$('.seq-item').forEach(item => {
   item.style.marginLeft = (Math.random() * 46).toFixed(1) + '%';
-  item.style.marginTop = (2 + Math.random() * 6).toFixed(1) + 'vh';
-  item.style.marginBottom = (4 + Math.random() * 8).toFixed(1) + 'vh';
+  item.style.marginTop = (6 + Math.random() * 8).toFixed(1) + 'vh';
+  item.style.marginBottom = (8 + Math.random() * 10).toFixed(1) + 'vh';
 });
 
 // ---- Smooth glide to a section (Lenis if it loaded, otherwise a built-in glide) ----
