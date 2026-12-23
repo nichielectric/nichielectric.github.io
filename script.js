@@ -7,7 +7,8 @@ let lenis = null; // set by initMotion when smooth scrolling starts
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
-// 2700K / 4000K toggle
+// Colour temperature button: cycles 2700K > 3000K > 3500K > 4000K
+const TEMPS = ['2700', '3000', '3500', '4000'];
 const setK = k => {
   document.documentElement.dataset.k = k;
   $('#k').textContent = k + 'K';
@@ -15,8 +16,28 @@ const setK = k => {
 };
 let savedK;
 try { savedK = localStorage.getItem('k'); } catch (e) {}
-setK(savedK || '2700');
-$('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '4000' : '2700');
+setK(TEMPS.includes(savedK) ? savedK : '2700');
+
+// First-visit guide arrow: hides after the button has been used once
+const guide = $('#temp-guide');
+let guideSeen = false;
+try { guideSeen = localStorage.getItem('tempGuideSeen') === '1'; } catch (e) {}
+if (guideSeen) guide.classList.add('hide');
+
+$('#k').onclick = () => {
+  const i = TEMPS.indexOf(document.documentElement.dataset.k);
+  setK(TEMPS[(i + 1) % TEMPS.length]);
+  guide.classList.add('hide');
+  try { localStorage.setItem('tempGuideSeen', '1'); } catch (e) {}
+};
+
+// Randomised bubble placement: each bubble sits a little differently in from its side
+$$('.seq-item').forEach(item => {
+  const offset = 3 + Math.random() * 14; // vw in from the edge
+  if (item.classList.contains('l')) item.style.marginLeft = offset.toFixed(1) + 'vw';
+  else item.style.marginRight = offset.toFixed(1) + 'vw';
+  item.style.marginTop = (Math.random() * 6 - 2).toFixed(1) + 'vh';
+});
 
 // Typewriter headline: types letter by letter once, then stops (does not need GSAP)
 const headline = 'Lighting designed to create atmosphere and delight.';
@@ -31,7 +52,7 @@ if (reduce) {
   (function typeOnce() {
     n++;
     typeEl.textContent = headline.slice(0, n);
-    if (n < headline.length) setTimeout(typeOnce, 45);
+    if (n < headline.length) setTimeout(typeOnce, 110);
     else heroTitle.classList.add('typed-done');
   })();
 }
@@ -155,7 +176,8 @@ function initMotion() {
       const target = id.length > 1 ? document.querySelector(id) : null;
       if (!target) return;
       e.preventDefault();
-      lenis.scrollTo(target, { offset: -56 });
+      // Slow, eased glide to the section (about 2 seconds)
+      lenis.scrollTo(target, { offset: -56, duration: 2, easing: t => 1 - Math.pow(1 - t, 4) });
     }));
   }
 
@@ -179,6 +201,12 @@ function initMotion() {
       }
     );
   });
+
+  // Map starts zoomed in and pulls back to the street level as it comes into view
+  gsap.fromTo('.map',
+    { scale: 1.4 },
+    { scale: 1, duration: 2.4, ease: 'power3.out', scrollTrigger: { trigger: '.map-wrap', start: 'top 85%', once: true } }
+  );
 
   // Scrubbed marquee dividers, sliding in opposite directions
   $$('.marquee-track').forEach((m, i) => {

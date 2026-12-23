@@ -8,6 +8,26 @@
   color-scheme: dark;
 }
 
+:root[data-k="3000"] {
+  --bg: #0d0d0c;
+  --bg-alt: #141311;
+  --fg: #f6f2ea;
+  --mut: #9a958b;
+  --a: #dcae6e;
+  --line: rgba(246, 242, 234, 0.12);
+  color-scheme: dark;
+}
+
+:root[data-k="3500"] {
+  --bg: #0f0f0e;
+  --bg-alt: #161513;
+  --fg: #f7f5f0;
+  --mut: #9c988f;
+  --a: #e4d2b0;
+  --line: rgba(247, 245, 240, 0.12);
+  color-scheme: dark;
+}
+
 :root[data-k="4000"] {
   --bg: #111214;
   --bg-alt: #17191d;
@@ -141,15 +161,15 @@ header, main, footer { position: relative; z-index: 1; }
 .seq {
   max-width: 1220px;
   margin: 0 auto;
-  padding: 10vh 5vw 18vh;
+  padding: 8vh 5vw 14vh;
   display: flex;
   flex-direction: column;
-  gap: 14vh;
+  gap: 8vh;
 }
 
 .seq-item {
   margin: 0;
-  width: min(440px, 80vw);
+  width: clamp(170px, 17vw, 230px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -189,7 +209,7 @@ header, main, footer { position: relative; z-index: 1; }
   display: block;
   font-family: 'Cormorant Garamond', Georgia, serif;
   font-weight: 500;
-  font-size: 1.6rem;
+  font-size: 1.2rem;
   line-height: 1.1;
 }
 .seq-label small {
@@ -293,11 +313,54 @@ dl { display: grid; grid-template-columns: auto 1fr; gap: 0.8rem 2rem; margin: 1
 dt { color: var(--mut); }
 dd { margin: 0; }
 
+/* MAP (zooms in as it scrolls into view) */
+.map-wrap {
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--line);
+  margin-bottom: 1.2rem;
+}
+.map {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  filter: saturate(0.7) contrast(1.05) brightness(0.85);
+}
+
+/* COLOUR TEMPERATURE GUIDE: points up at the 2700K button on first visit */
+.temp-guide {
+  position: fixed;
+  top: 64px;
+  right: 5vw;
+  z-index: 31;
+  background: var(--a);
+  color: #0c0c0b;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  padding: 0.5rem 0.8rem;
+  border-radius: 6px;
+  animation: guideBob 2s ease-in-out infinite;
+}
+.temp-guide::before {
+  content: "";
+  position: absolute;
+  top: -6px;
+  right: 34px;
+  width: 12px;
+  height: 12px;
+  background: var(--a);
+  transform: rotate(45deg);
+}
+.temp-guide.hide { display: none; }
+@keyframes guideBob {
+  50% { transform: translateY(3px); }
+}
+
 /* MOBILE */
 @media (max-width: 860px) {
   .site-header { flex-wrap: wrap; }
   .site-header nav { order: 3; width: 100%; justify-content: space-between; font-size: 0.72rem; }
-  .seq-item { width: 68vw; }
+  .seq-item { width: 40vw; }
   .roman-row, .prod-columns, .about-layout, .contact-layout, .two-input, .footer-grid { grid-template-columns: 1fr; }
   .miles { grid-template-columns: 1fr; }
 }
