@@ -71,8 +71,10 @@ if (reduce) {
 }
 
 // ---- Randomised bubble placement: scattered across the page, not strictly left/right ----
-$$('.seq-item').forEach(item => {
-  item.style.marginLeft = (Math.random() * 46).toFixed(1) + '%';
+// Bubbles cycle through left, middle and right bands so the page never has one empty side
+$$('.seq-item').forEach((item, i) => {
+  const band = [0, 30, 58][i % 3];
+  item.style.marginLeft = (band + Math.random() * 12).toFixed(1) + '%';
   item.style.marginTop = (1 + Math.random() * 4).toFixed(1) + 'vh';
   item.style.marginBottom = (2 + Math.random() * 5).toFixed(1) + 'vh';
 });
