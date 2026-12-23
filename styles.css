@@ -435,9 +435,9 @@ dd { margin: 0; }
 .tv-layer { position: absolute; inset: -4% -2%; will-change: transform; }
 .tv-wall {
   background:
-    repeating-linear-gradient(0deg, rgba(0,0,0,0.35) 0 2px, transparent 2px 46px),
-    repeating-linear-gradient(90deg, rgba(0,0,0,0.25) 0 2px, transparent 2px 96px),
-    radial-gradient(ellipse at 50% 35%, #2a1c12 0%, #14100c 55%, #070605 100%);
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.28) 0 3px, transparent 3px 44px),
+    repeating-linear-gradient(90deg, rgba(0,0,0,0.22) 0 3px, transparent 3px 92px),
+    radial-gradient(ellipse at 50% 30%, #6b4420 0%, #3a2414 45%, #14100b 100%);
 }
 .tv-beams {
   background:
@@ -449,9 +449,14 @@ dd { margin: 0; }
 .tv-counter {
   top: auto;
   height: 30%;
-  background: linear-gradient(180deg, #3b2716 0%, #1d130b 14%, #0c0805 100%);
-  border-top: 2px solid rgba(212, 163, 89, 0.25);
+  background: linear-gradient(180deg, #8a5a2b 0%, #4a2e17 10%, #24160b 60%, #120b06 100%);
+  border-top: 3px solid rgba(240, 180, 100, 0.55);
+  box-shadow: 0 -20px 60px rgba(255, 150, 60, 0.25);
 }
+.tv-shelves g { fill: #5a3a1f; }
+.tv-shelves g rect:nth-child(-n+2) { fill: #7a4f28; }
+.tv-shelves g rect:nth-child(n+3):nth-child(-n+10) { fill: #2f4a35; }
+.tv-shelves g rect:nth-child(n+11) { fill: #5c2a1e; }
 
 .tv-lamp {
   position: absolute;
@@ -459,7 +464,7 @@ dd { margin: 0; }
   width: 2px;
   height: 22vh;
   background: #050403;
-  opacity: 0.25;
+  opacity: 0.45;
   transition: none;
 }
 .tv-lamp::after {
@@ -481,14 +486,14 @@ dd { margin: 0; }
   height: 14px;
   transform: translateX(-50%);
   border-radius: 50%;
-  background: #ffcc80;
-  box-shadow: 0 0 40px 22px rgba(255, 170, 80, 0.45), 0 0 120px 60px rgba(255, 150, 60, 0.18);
+  background: #ffd9a0;
+  box-shadow: 0 0 50px 26px rgba(255, 170, 80, 0.6), 0 0 160px 90px rgba(255, 150, 60, 0.25);
 }
 .lamp-1 { left: 22%; }
 .lamp-2 { left: 50%; height: 30vh; }
 .lamp-3 { left: 78%; }
 
-.tv-dark { position: absolute; inset: 0; background: #000; opacity: 1; pointer-events: none; }
+.tv-dark { position: absolute; inset: 0; background: #000; opacity: 0.5; pointer-events: none; }
 .tv-cue {
   position: absolute;
   bottom: 6vh;
@@ -505,6 +510,8 @@ dd { margin: 0; }
 
 /* Without motion (no GSAP or reduced motion) show the room already lit */
 .tavern.static .tv-dark { opacity: 0; }
+.tavern.static .tv-lamp { opacity: 1; }
+.tavern.static .tv-lamp::after { background: #1a120b; }
 .tavern.static .tv-lamp { opacity: 1; }
 .tavern.static .tv-cue { display: none; }
 
