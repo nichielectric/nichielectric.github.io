@@ -320,15 +320,20 @@ function initTavern() {
   const vid = $('.tv-photo');
   if (vid && vid.tagName === 'VIDEO') {
     vid.pause();
-    // Scroll position drives the video frame: the dark room lights up as you move down
+    // The scroll sets a target frame; each animation frame eases the video toward it.
+    // Seeking only when the browser is free keeps the motion smooth instead of stuttering.
+    let target = 0, shown = 0;
     ScrollTrigger.create({
       trigger: '#tavern',
       start: 'top top',
       end: 'bottom bottom',
-      scrub: 0.4,
-      onUpdate: self => {
-        if (vid.duration) vid.currentTime = self.progress * vid.duration;
-      }
+      onUpdate: self => { target = self.progress; }
+    });
+    gsap.ticker.add(() => {
+      if (!vid.duration) return;
+      shown += (target - shown) * 0.1;
+      const t = shown * vid.duration;
+      if (!vid.seeking && Math.abs(vid.currentTime - t) > 0.02) vid.currentTime = t;
     });
   }
   tl.fromTo('.tv-photo', { scale: 1.12 }, { scale: 1, ease: 'none', duration: 3 }, 0)
