@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=12">
+  <link rel="stylesheet" href="styles.css?v=13">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2872QBM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -26,125 +26,51 @@
     </a>
     <nav aria-label="Primary">
       <a href="#top">01. Home</a>
-      <a href="#projects">02. Spaces</a>
+      <a href="#top">02. Spaces</a>
       <a href="#services">03. Services</a>
       <a href="#products">04. Products</a>
       <a href="#about">05. About</a>
       <a href="#contact">06. Contact</a>
     </nav>
-    <button id="k" class="pill-btn" aria-label="Switch ambient light temperature">2700K</button>
+    <button id="k" class="pill-btn" type="button" aria-label="Switch ambient light temperature">2700K</button>
   </header>
 
   <main>
-    <!-- PINNED 100VH STAGE: CIRCULAR PROJECT BUBBLES POP UP AS YOU SCROLL -->
-    <section id="top" class="stage-runway">
-      <div class="stage-viewport">
-        <div class="stage-center">
-          <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
-          <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
-            <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
-          </h1>
-          <p class="stage-hint">Scroll down to pop open each illuminated space ↓</p>
-        </div>
-
-        <!-- Circular / Oval Bubbles that pop from scale(0) to scale(1) on scroll -->
-        <button class="pop-bubble pos-1" data-step="1" data-p="asiam" aria-label="As I Am">
-          <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang">
-          <span>As I Am</span>
-        </button>
-
-        <button class="pop-bubble pos-2" data-step="2" data-p="kapten" aria-label="Kapten Batik">
-          <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118">
-          <span>Kapten Batik</span>
-        </button>
-
-        <button class="pop-bubble pos-3" data-step="3" data-p="steka" aria-label="Steka Grill House">
-          <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara">
-          <span>Steka Grill House</span>
-        </button>
-
-        <button class="pop-bubble pos-4" data-step="4" data-p="asiam" aria-label="As I Am Private Dining">
-          <img src="images/black-marble-room-1.jpg" alt="Private marble dining">
-          <span>Private Dining</span>
-        </button>
-
-        <button class="pop-bubble pos-5" data-step="5" data-p="kapten" aria-label="Kapten Batik Shelving">
-          <img src="images/kapten-batik-shelving-1.jpg" alt="Backlit retail shelving">
-          <span>Backlit Retail</span>
-        </button>
-
-        <button class="pop-bubble pos-6" data-step="6" data-p="steka" aria-label="Steka Booth Seating">
-          <img src="images/booth-seating.jpg" alt="Warm hospitality booth">
-          <span>2700K Hospitality</span>
-        </button>
-
-        <button class="pop-bubble pos-7" data-step="7" data-p="asiam" aria-label="Backlit Stone Counter">
-          <img src="images/open-kitchen-counter.jpg" alt="Backlit stone counter">
-          <span>Stone Grazing</span>
-        </button>
+    <!-- PINNED STAGE: hero headline, then one bubble per project pops in as you scroll -->
+    <section id="top" class="stage">
+      <div class="stage-center">
+        <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
+        <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
+          <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
+        </h1>
+        <p class="stage-hint">Scroll down to pop open each illuminated space ↓</p>
       </div>
+
+      <button class="bubble b1" data-p="asiam" type="button" aria-label="Open As I Am gallery">
+        <span class="orb"><img src="images/red-dining-room.jpg" alt=""></span>
+        <span class="bubble-label"><b>As I Am</b><small>Bukit Bintang · Hospitality &amp; F&amp;B</small></span>
+      </button>
+
+      <button class="bubble b2" data-p="kapten" type="button" aria-label="Open Kapten Batik gallery">
+        <span class="orb"><img src="images/kapten-batik-reception.jpg" alt=""></span>
+        <span class="bubble-label"><b>Kapten Batik</b><small>Merdeka 118 · Retail &amp; Commercial</small></span>
+      </button>
+
+      <button class="bubble b3" data-p="steka" type="button" aria-label="Open Steka Grill House gallery">
+        <span class="orb"><img src="images/wine-wall.jpg" alt=""></span>
+        <span class="bubble-label"><b>Steka Grill House</b><small>Mont Kiara · Hospitality &amp; F&amp;B</small></span>
+      </button>
     </section>
 
-    <!-- SCROLL-SCRUBBED MARQUEE -->
-    <div class="scroll-marquee" aria-hidden="true">
-      <div class="marquee-inner" data-dir="-1">Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination —</div>
+    <!-- SCROLL-SCRUBBED MARQUEE DIVIDER -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination — Atmosphere — Craft — </span>
+        <span>Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination — Atmosphere — Craft — </span>
+      </div>
     </div>
 
-    <!-- 02. SELECTED SPACES -->
-    <section id="projects" class="section-band alt-bg">
-      <div class="container">
-        <div class="band-head split-head">
-          <div>
-            <span class="eyebrow">Selected Spaces</span>
-            <h2>Spaces we have illuminated</h2>
-          </div>
-          <span class="muted-small">Click any project to view full photography & specs</span>
-        </div>
-
-        <div class="works-grid">
-          <article class="work-card" data-p="asiam">
-            <div class="work-media">
-              <img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang" loading="lazy">
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>As I Am</h3>
-                <p>Bukit Bintang · Hospitality & F&B · 2700K–3000K</p>
-              </div>
-              <span>View 5 Photos →</span>
-            </div>
-          </article>
-
-          <article class="work-card" data-p="kapten">
-            <div class="work-media">
-              <img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, Merdeka 118" loading="lazy">
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Kapten Batik</h3>
-                <p>Merdeka 118 · Retail & Commercial · 3000K CRI 95+</p>
-              </div>
-              <span>View 5 Photos →</span>
-            </div>
-          </article>
-
-          <article class="work-card" data-p="steka">
-            <div class="work-media">
-              <img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara" loading="lazy">
-            </div>
-            <div class="work-info">
-              <div>
-                <h3>Steka Grill House</h3>
-                <p>Mont Kiara · Hospitality & F&B · 2700K Warm Timber</p>
-              </div>
-              <span>View 2 Photos →</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. SERVICES: ROMAN NUMERALS I, II, III -->
+    <!-- 03. SERVICES -->
     <section id="services" class="section-band">
       <div class="container">
         <div class="band-head">
@@ -164,80 +90,80 @@
           </article>
           <article class="roman-item">
             <span class="roman">III.</span>
-            <h3>Switches & Controls</h3>
+            <h3>Switches &amp; Controls</h3>
             <p>Architectural switches and electrical accessories via our sister company, EBS Home Concept.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 04. PRODUCTS INDEX -->
+    <!-- 04. PRODUCTS -->
     <section id="products" class="section-band alt-bg">
       <div class="container">
         <div class="band-head split-head">
           <div>
             <span class="eyebrow">Architectural Range</span>
-            <h2>Fixtures & Controls</h2>
+            <h2>Fixtures &amp; Controls</h2>
           </div>
           <a class="btn solid cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20full%20product%20catalogue%20(PDF)." target="_blank" rel="noopener">Request Full Catalogue (PDF)</a>
         </div>
 
         <div class="prod-columns">
-          <button class="prod-row" data-name="Downlights" data-beam="15°–60°">
+          <button class="prod-row" type="button" data-name="Downlights" data-beam="15°–60°">
             <span class="p-num">01</span>
-            <span class="p-text"><b>Downlights</b><small>Best seller · Recessed, gimbal & trimless, 15°–60°</small></span>
+            <span class="p-text"><b>Downlights</b><small>Best seller · Recessed, gimbal &amp; trimless, 15°–60°</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Pendant Lights" data-beam="Diffused or directional">
+          <button class="prod-row" type="button" data-name="Pendant Lights" data-beam="Diffused or directional">
             <span class="p-num">02</span>
             <span class="p-text"><b>Pendant Lights</b><small>Sculptural globes and linear drops</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Wall Lights" data-beam="Up-down or wall-wash">
+          <button class="prod-row" type="button" data-name="Wall Lights" data-beam="Up-down or wall-wash">
             <span class="p-num">03</span>
             <span class="p-text"><b>Wall Lights</b><small>Up-down sconces and wall washers, IP54/IP65</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Ceiling & Surface" data-beam="60° to wide">
+          <button class="prod-row" type="button" data-name="Ceiling &amp; Surface" data-beam="60° to wide">
             <span class="p-num">04</span>
-            <span class="p-text"><b>Ceiling & Surface</b><small>Flush and semi-flush minimal profiles</small></span>
+            <span class="p-text"><b>Ceiling &amp; Surface</b><small>Flush and semi-flush minimal profiles</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Linear & Bar Lights" data-beam="Grazing or diffused">
+          <button class="prod-row" type="button" data-name="Linear &amp; Bar Lights" data-beam="Grazing or diffused">
             <span class="p-num">05</span>
-            <span class="p-text"><b>Linear & Bar Lights</b><small>Architectural extrusions and grazing bars</small></span>
+            <span class="p-text"><b>Linear &amp; Bar Lights</b><small>Architectural extrusions and grazing bars</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Track & Magnetic Systems" data-beam="15°–60°">
+          <button class="prod-row" type="button" data-name="Track &amp; Magnetic Systems" data-beam="15°–60°">
             <span class="p-num">06</span>
-            <span class="p-text"><b>Track & Magnetic Systems</b><small>Modular low-voltage architectural tracks</small></span>
+            <span class="p-text"><b>Track &amp; Magnetic Systems</b><small>Modular low-voltage architectural tracks</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Spotlights" data-beam="15°–36°">
+          <button class="prod-row" type="button" data-name="Spotlights" data-beam="15°–36°">
             <span class="p-num">07</span>
             <span class="p-text"><b>Spotlights</b><small>High-CRI accent and gallery fixtures</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Bollard & Pathway" data-beam="Low glare, wide">
+          <button class="prod-row" type="button" data-name="Bollard &amp; Pathway" data-beam="Low glare, wide">
             <span class="p-num">08</span>
-            <span class="p-text"><b>Bollard & Pathway</b><small>Outdoor landscape, IP65</small></span>
+            <span class="p-text"><b>Bollard &amp; Pathway</b><small>Outdoor landscape, IP65</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Outdoor & Landscape" data-beam="15°–60°">
+          <button class="prod-row" type="button" data-name="Outdoor &amp; Landscape" data-beam="15°–60°">
             <span class="p-num">09</span>
-            <span class="p-text"><b>Outdoor & Landscape</b><small>In-ground uplights and facade floodlights, IP65</small></span>
+            <span class="p-text"><b>Outdoor &amp; Landscape</b><small>In-ground uplights and facade floodlights, IP65</small></span>
             <span class="p-go">→</span>
           </button>
-          <button class="prod-row" data-name="Switches & Accessories" data-beam="">
+          <button class="prod-row" type="button" data-name="Switches &amp; Accessories" data-beam="">
             <span class="p-num">10</span>
-            <span class="p-text"><b>Switches & Accessories</b><small>Architectural switches via sister company EBS Home Concept</small></span>
+            <span class="p-text"><b>Switches &amp; Accessories</b><small>Architectural switches via sister company EBS Home Concept</small></span>
             <span class="p-go">→</span>
           </button>
         </div>
       </div>
     </section>
 
-    <!-- 05. ABOUT US & TRADE -->
+    <!-- 05. ABOUT -->
     <section id="about" class="section-band">
       <div class="container about-layout">
         <div>
@@ -249,7 +175,7 @@
             <div><span>Sister Brand</span><strong>EBS Home Concept</strong></div>
           </div>
           <div class="trade-box">
-            <span class="eyebrow">For Designers & Contractors</span>
+            <span class="eyebrow">For Designers &amp; Contractors</span>
             <p>IES photometric files, lux planning, DALI/Triac testing, on-site mockups, and trade pricing.</p>
             <a class="line-link cat" href="https://wa.me/60162069971?text=Please%20send%20me%20your%20trade%20spec%20pack." target="_blank" rel="noopener">Request Trade Spec Pack →</a>
           </div>
@@ -263,7 +189,7 @@
       </div>
     </section>
 
-    <!-- 06. LET'S GET STARTED -->
+    <!-- 06. CONTACT -->
     <section id="contact" class="section-band alt-bg">
       <div class="container contact-layout">
         <div class="contact-visual">
@@ -273,7 +199,7 @@
           <img src="images/glow-shelf-detail.jpg" alt="Architectural lighting showroom detail" loading="lazy">
           <div class="btn-row">
             <a class="btn solid" href="https://wa.me/60162069971?text=I%27d%20like%20to%20book%20a%20lighting%20demo." target="_blank" rel="noopener">Book a Lighting Demo</a>
-            <a id="map" class="btn" href="https://www.google.com/maps/search/?api=1&query=Nichi+Electric+Plaza+Damas+Sri+Hartamas" target="_blank" rel="noopener">Get Directions</a>
+            <a id="map" class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Nichi+Electric+Plaza+Damas+Sri+Hartamas" target="_blank" rel="noopener">Get Directions</a>
           </div>
         </div>
 
@@ -287,8 +213,8 @@
             <select name="role">
               <option>Homeowner</option>
               <option>Interior Designer / Architect</option>
-              <option>M&E Contractor</option>
-              <option>Commercial / F&B Owner</option>
+              <option>M&amp;E Contractor</option>
+              <option>Commercial / F&amp;B Owner</option>
             </select>
           </label>
           <label>Message<textarea name="message" rows="4" required placeholder="Tell us about your space..."></textarea></label>
@@ -307,10 +233,10 @@
       <div>
         <span class="foot-head">Sitemap</span>
         <a href="#top">Home</a>
-        <a href="#projects">Spaces</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </div>
       <div>
         <span class="foot-head">Follow</span>
@@ -319,4 +245,38 @@
       </div>
       <div>
         <span class="foot-head">Showroom</span>
-        <p>Block D-0-4, Plaza Damas
+        <p>Block D-0-4, Plaza Damas<br>Sri Hartamas, Kuala Lumpur</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="wa" href="https://wa.me/60162069971" target="_blank" rel="noopener">WhatsApp us</a>
+
+  <!-- PRODUCT SPEC MODAL -->
+  <dialog id="d" class="spec-modal">
+    <button class="close" id="x" type="button">Close ×</button>
+    <div id="body"></div>
+  </dialog>
+
+  <!-- PROJECT GALLERY: full-screen, scroll through circular photo bubbles -->
+  <dialog id="gallery" class="gallery">
+    <div class="gal-top">
+      <span class="eyebrow">Selected Space</span>
+      <button class="close" id="gx" type="button">Close ×</button>
+    </div>
+    <div class="gal-head">
+      <div>
+        <h2 id="g-title"></h2>
+        <p id="g-desc"></p>
+      </div>
+      <div class="modal-specs" id="g-specs"></div>
+    </div>
+    <div class="gal-track" id="g-track"></div>
+  </dialog>
+
+  <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
