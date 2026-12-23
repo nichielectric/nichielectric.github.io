@@ -12,14 +12,13 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Plus+Jakarta+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=8">
+  <link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body>
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-N2872QBM" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
   <div class="ambient-spot" aria-hidden="true"></div>
 
-  <!-- KIM GORDON NUMBERED TOP BAR -->
   <header class="site-header">
     <a href="#top" class="brand">
       <img src="images/logo-badge.png" alt="" width="28" height="28">
@@ -37,36 +36,63 @@
   </header>
 
   <main>
-    <!-- 01. KIM GORDON HERO: RESTRAINED EDITORIAL STATEMENT + FRAMED GALLERY -->
-    <section id="top" class="hero">
-      <div class="container">
-        <div class="hero-top">
+    <!-- KIM GORDON SCROLL-DRIVEN POP-UP BUBBLE STAGE -->
+    <section id="top" class="bubble-stage">
+      <div class="bubble-pin">
+        <div class="bubble-center">
           <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
           <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
             <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
           </h1>
+          <p class="hero-sub">Scroll down to reveal our illuminated spaces across Malaysia.</p>
+          <a href="#projects" class="line-link">Skip to Selected Works ↓</a>
         </div>
 
-        <div class="hero-showcase">
-          <figure class="hero-frame main-frame" data-p="asiam">
-            <img src="images/black-marble-room-1.jpg" alt="As I Am private dining room">
-            <figcaption>01 — As I Am, Bukit Bintang</figcaption>
-          </figure>
-          <div class="hero-side">
-            <figure class="hero-frame side-frame" data-p="kapten">
-              <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik Merdeka 118">
-              <figcaption>02 — Kapten Batik, Merdeka 118</figcaption>
-            </figure>
-            <div class="hero-caption-box">
-              <p>We shape environments designed to evoke emotion — consulted, supplied, and installed across Malaysia.</p>
-              <a href="#projects" class="line-link">Enter the Space ↓</a>
-            </div>
-          </div>
-        </div>
+        <!-- 10 Floating Photo Bubbles that Pop Up Sequentially on Scroll -->
+        <button class="bubble b1" data-at="0.02" data-p="asiam" aria-label="As I Am">
+          <img src="images/red-dining-room.jpg" alt="As I Am dining room">
+          <span>As I Am · Bukit Bintang</span>
+        </button>
+        <button class="bubble b2" data-at="0.10" data-p="kapten" aria-label="Kapten Batik">
+          <img src="images/kapten-batik-reception.jpg" alt="Kapten Batik reception">
+          <span>Kapten Batik · Merdeka 118</span>
+        </button>
+        <button class="bubble b3" data-at="0.19" data-p="steka" aria-label="Steka Grill House">
+          <img src="images/wine-wall.jpg" alt="Steka Grill House wine wall">
+          <span>Steka Grill House · Mont Kiara</span>
+        </button>
+        <button class="bubble b4" data-at="0.28" data-p="asiam" aria-label="Backlit Shelf">
+          <img src="images/glow-shelf-detail.jpg" alt="Backlit shelf detail">
+          <span>2700K Warm Grazing</span>
+        </button>
+        <button class="bubble b5" data-at="0.37" data-p="kapten" aria-label="Linear Ceiling">
+          <img src="images/kapten-batik-ceiling.jpg" alt="Linear LED ceiling">
+          <span>Linear Architectural Runs</span>
+        </button>
+        <button class="bubble b6" data-at="0.46" data-p="asiam" aria-label="Black Marble Room">
+          <img src="images/black-marble-room-1.jpg" alt="Private marble dining room">
+          <span>Sculptural Pendants</span>
+        </button>
+        <button class="bubble b7" data-at="0.55" data-p="steka" aria-label="Booth Seating">
+          <img src="images/booth-seating.jpg" alt="Warm booth lighting">
+          <span>Glare-Free Hospitality</span>
+        </button>
+        <button class="bubble b8" data-at="0.64" data-p="kapten" aria-label="Display Cabinet">
+          <img src="images/kapten-batik-display-cabinet.jpg" alt="Backlit retail cabinet">
+          <span>CRI 95+ Retail Display</span>
+        </button>
+        <button class="bubble b9" data-at="0.73" data-p="asiam" aria-label="Open Kitchen Counter">
+          <img src="images/open-kitchen-counter.jpg" alt="Backlit stone counter">
+          <span>Backlit Stone Surfaces</span>
+        </button>
+        <button class="bubble b10" data-at="0.81" data-p="kapten" aria-label="Textured Shelving">
+          <img src="images/kapten-batik-shelving-2.jpg" alt="Illuminated batik shelving">
+          <span>Integrated Shelf Optics</span>
+        </button>
       </div>
     </section>
 
-    <!-- EXPERIENCE STATEMENT (KIM GORDON STYLE) -->
+    <!-- EXPERIENCE STATEMENT -->
     <section class="experience-band">
       <div class="container exp-grid">
         <span class="eyebrow">Experience</span>
@@ -114,7 +140,7 @@
       <div class="marquee-inner" data-dir="1">Projects — Projects — Projects — Projects — Projects — Projects —</div>
     </div>
 
-    <!-- 02. SELECTED WORKS (COMPACT KIM GORDON 2-COLUMN PORTFOLIO) -->
+    <!-- 02. SELECTED WORKS -->
     <section id="projects" class="section-band alt-bg">
       <div class="container">
         <div class="band-head split-head">
@@ -273,7 +299,7 @@
       </div>
     </section>
 
-    <!-- 06. LET'S GET STARTED (KIM GORDON SPLIT CONTACT) -->
+    <!-- 06. LET'S GET STARTED -->
     <section id="contact" class="section-band">
       <div class="container contact-layout">
         <div class="contact-visual">
@@ -312,7 +338,6 @@
     </section>
   </main>
 
-  <!-- KIM GORDON 4-COLUMN FOOTER -->
   <footer class="site-footer">
     <div class="container footer-grid">
       <div>
@@ -354,6 +379,6 @@
   </dialog>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
