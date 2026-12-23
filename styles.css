@@ -130,6 +130,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 #type::after { content: "|"; color: var(--a); margin-left: 2px; animation: blink 1s step-end infinite; }
+.hero-title.typed-done #type::after { display: none; }
 @keyframes blink { 50% { opacity: 0; } }
 
 .stage-hint {
