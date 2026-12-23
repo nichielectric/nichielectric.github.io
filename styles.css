@@ -483,6 +483,7 @@ dd { margin: 0; }
   .side { top: auto; bottom: 0; left: 0; right: 0; transform: none; flex-direction: row; justify-content: space-around; gap: 0; background: rgba(12, 12, 11, 0.9); border-top: 1px solid var(--line); padding: 0.6rem 0; }
   .side a { border-left: 0; border-bottom: 2px solid transparent; padding: 0.3rem 0.4rem; }
   .side a:hover, .side a.on { border-bottom-color: var(--a); }
+  .wa { bottom: 4.8rem; }
   .seq-item { width: 40vw; }
   .story-block.right { text-align: left; }
   .roman-row, .prod-columns, .custom-layout, .contact-layout, .two-input, .footer-grid { grid-template-columns: 1fr; }
