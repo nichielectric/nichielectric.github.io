@@ -26,7 +26,7 @@
     </a>
     <nav aria-label="Primary">
       <a href="#top">01. Home</a>
-      <a href="#top">02. Spaces</a>
+      <a href="#spaces">02. Spaces</a>
       <a href="#services">03. Services</a>
       <a href="#products">04. Products</a>
       <a href="#about">05. About</a>
@@ -36,30 +36,47 @@
   </header>
 
   <main>
-    <!-- PINNED STAGE: hero headline, then one bubble per project pops in as you scroll -->
-    <section id="top" class="stage">
-      <div class="stage-center">
+    <!-- HERO: headline types once -->
+    <section id="top" class="hero">
+      <div class="hero-center">
         <p class="eyebrow">Nichi Electric · Kuala Lumpur · Since 2007</p>
         <h1 class="hero-title" aria-label="Lighting designed to create atmosphere and delight.">
           <span id="type" aria-hidden="true">Lighting designed to create atmosphere and delight.</span>
         </h1>
         <p class="stage-hint">Scroll down to pop open each illuminated space ↓</p>
       </div>
+    </section>
 
-      <button class="bubble b1" data-p="asiam" type="button" aria-label="Open As I Am gallery">
-        <span class="orb"><img src="images/red-dining-room.jpg" alt=""></span>
-        <span class="bubble-label"><b>As I Am</b><small>Bukit Bintang · Hospitality &amp; F&amp;B</small></span>
-      </button>
+    <!-- SPACES: bubbles appear one by one as you scroll, alternating left and right.
+         Each project starts with a named bubble; its other photos have no name. -->
+    <section id="spaces" class="spaces">
+      <div class="seq">
 
-      <button class="bubble b2" data-p="kapten" type="button" aria-label="Open Kapten Batik gallery">
-        <span class="orb"><img src="images/kapten-batik-reception.jpg" alt=""></span>
-        <span class="bubble-label"><b>Kapten Batik</b><small>Merdeka 118 · Retail &amp; Commercial</small></span>
-      </button>
+        <figure class="seq-item l">
+          <div class="seq-orb"><img src="images/red-dining-room.jpg" alt="As I Am, Bukit Bintang"></div>
+          <figcaption class="seq-label"><b>As I Am</b><small>Bukit Bintang · Hospitality &amp; F&amp;B · 2700K–3000K</small></figcaption>
+        </figure>
+        <figure class="seq-item r"><div class="seq-orb"><img src="images/glow-shelf-detail.jpg" alt="As I Am, glow shelf detail"></div></figure>
+        <figure class="seq-item l"><div class="seq-orb"><img src="images/black-marble-room-1.jpg" alt="As I Am, black marble room"></div></figure>
+        <figure class="seq-item r"><div class="seq-orb"><img src="images/black-marble-room-2.jpg" alt="As I Am, black marble room two"></div></figure>
+        <figure class="seq-item l"><div class="seq-orb"><img src="images/open-kitchen-counter.jpg" alt="As I Am, backlit stone counter"></div></figure>
 
-      <button class="bubble b3" data-p="steka" type="button" aria-label="Open Steka Grill House gallery">
-        <span class="orb"><img src="images/wine-wall.jpg" alt=""></span>
-        <span class="bubble-label"><b>Steka Grill House</b><small>Mont Kiara · Hospitality &amp; F&amp;B</small></span>
-      </button>
+        <figure class="seq-item r">
+          <div class="seq-orb"><img src="images/kapten-batik-reception.jpg" alt="Kapten Batik, Merdeka 118"></div>
+          <figcaption class="seq-label"><b>Kapten Batik</b><small>Merdeka 118 · Retail &amp; Commercial · 3000K CRI 95+</small></figcaption>
+        </figure>
+        <figure class="seq-item l"><div class="seq-orb"><img src="images/kapten-batik-shelving-1.jpg" alt="Kapten Batik, backlit shelving"></div></figure>
+        <figure class="seq-item r"><div class="seq-orb"><img src="images/kapten-batik-shelving-2.jpg" alt="Kapten Batik, shelving two"></div></figure>
+        <figure class="seq-item l"><div class="seq-orb"><img src="images/kapten-batik-ceiling.jpg" alt="Kapten Batik, ceiling"></div></figure>
+        <figure class="seq-item r"><div class="seq-orb"><img src="images/kapten-batik-display-cabinet.jpg" alt="Kapten Batik, display cabinet"></div></figure>
+
+        <figure class="seq-item l">
+          <div class="seq-orb"><img src="images/wine-wall.jpg" alt="Steka Grill House, Mont Kiara"></div>
+          <figcaption class="seq-label"><b>Steka Grill House</b><small>Mont Kiara · Hospitality &amp; F&amp;B · 2700K Warm Timber</small></figcaption>
+        </figure>
+        <figure class="seq-item r"><div class="seq-orb"><img src="images/booth-seating.jpg" alt="Steka Grill House, booth seating"></div></figure>
+
+      </div>
     </section>
 
     <!-- SCROLL-SCRUBBED MARQUEE DIVIDER -->
@@ -70,7 +87,7 @@
       </div>
     </div>
 
-    <!-- 03. SERVICES -->
+    <!-- SERVICES -->
     <section id="services" class="section-band">
       <div class="container">
         <div class="band-head">
@@ -97,7 +114,7 @@
       </div>
     </section>
 
-    <!-- 04. PRODUCTS -->
+    <!-- PRODUCTS -->
     <section id="products" class="section-band alt-bg">
       <div class="container">
         <div class="band-head split-head">
@@ -163,7 +180,7 @@
       </div>
     </section>
 
-    <!-- 05. ABOUT -->
+    <!-- ABOUT -->
     <section id="about" class="section-band">
       <div class="container about-layout">
         <div>
@@ -189,7 +206,7 @@
       </div>
     </section>
 
-    <!-- 06. CONTACT -->
+    <!-- CONTACT -->
     <section id="contact" class="section-band alt-bg">
       <div class="container contact-layout">
         <div class="contact-visual">
@@ -233,6 +250,7 @@
       <div>
         <span class="foot-head">Sitemap</span>
         <a href="#top">Home</a>
+        <a href="#spaces">Spaces</a>
         <a href="#services">Services</a>
         <a href="#products">Products</a>
         <a href="#about">About</a>
@@ -256,22 +274,6 @@
   <dialog id="d" class="spec-modal">
     <button class="close" id="x" type="button">Close ×</button>
     <div id="body"></div>
-  </dialog>
-
-  <!-- PROJECT GALLERY: full-screen, scroll through circular photo bubbles -->
-  <dialog id="gallery" class="gallery">
-    <div class="gal-top">
-      <span class="eyebrow">Selected Space</span>
-      <button class="close" id="gx" type="button">Close ×</button>
-    </div>
-    <div class="gal-head">
-      <div>
-        <h2 id="g-title"></h2>
-        <p id="g-desc"></p>
-      </div>
-      <div class="modal-specs" id="g-specs"></div>
-    </div>
-    <div class="gal-track" id="g-track"></div>
   </dialog>
 
   <script src="https://unpkg.com/lenis@1.1.18/dist/lenis.min.js"></script>
