@@ -1,6 +1,7 @@
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lenis = null; // set by initMotion when smooth scrolling starts
 
 // Analytics
 window.dataLayer = window.dataLayer || [];
@@ -17,7 +18,7 @@ try { savedK = localStorage.getItem('k'); } catch (e) {}
 setK(savedK || '2700');
 $('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '4000' : '2700');
 
-// Typewriter headline: types letter by letter once, then stops
+// Typewriter headline: types letter by letter once, then stops (does not need GSAP)
 const headline = 'Lighting designed to create atmosphere and delight.';
 const heroTitle = $('.hero-title');
 const typeEl = $('#type');
@@ -35,74 +36,7 @@ if (reduce) {
   })();
 }
 
-// Smooth scrolling (Lenis) + scroll animations (GSAP / ScrollTrigger).
-// If the CDN scripts fail to load, the page still works with normal scrolling.
-const hasGSAP = typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined';
-let lenis = null;
-
-if (hasGSAP) gsap.registerPlugin(ScrollTrigger);
-
-if (hasGSAP && typeof Lenis !== 'undefined' && !reduce) {
-  lenis = new Lenis({ duration: 1.25, smoothWheel: true });
-  lenis.on('scroll', ScrollTrigger.update);
-  gsap.ticker.add(time => lenis.raf(time * 1000));
-  gsap.ticker.lagSmoothing(0);
-
-  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
-    const id = a.getAttribute('href');
-    const target = id.length > 1 ? document.querySelector(id) : null;
-    if (!target) return;
-    e.preventDefault();
-    lenis.scrollTo(target, { offset: -56 });
-  }));
-}
-
-if (hasGSAP && !reduce) {
-  // Warm spotlight drifts as you scroll the page
-  gsap.to('.ambient-spot', {
-    x: '16vw',
-    y: '40vh',
-    ease: 'none',
-    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
-  });
-
-  // Each bubble pops in as you scroll, one after another, with an elastic scrub
-  $$('.seq-item').forEach(item => {
-    gsap.fromTo(item.querySelector('.seq-orb'),
-      { scale: 0.3, opacity: 0 },
-      {
-        scale: 1,
-        opacity: 1,
-        ease: 'back.out(1.6)',
-        scrollTrigger: { trigger: item, start: 'top 92%', end: 'top 55%', scrub: 0.6 }
-      }
-    );
-  });
-
-  // Scrubbed marquee dividers, sliding in opposite directions
-  $$('.marquee-track').forEach((m, i) => {
-    const from = i % 2 ? { xPercent: -50 } : { xPercent: 0 };
-    const to = i % 2 ? { xPercent: 0 } : { xPercent: -50 };
-    gsap.fromTo(m, from, {
-      ...to,
-      ease: 'none',
-      scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
-    });
-  });
-
-  // Editorial reveals
-  gsap.utils.toArray('.roman-item, .prod-row').forEach(el => {
-    gsap.from(el, {
-      opacity: 0,
-      y: 40,
-      duration: 1,
-      ease: 'power3.out',
-      scrollTrigger: { trigger: el, start: 'top 88%' }
-    });
-  });
-}
-
-// Product specification modal
+// Product specification modal (does not need GSAP)
 const specModal = $('#d');
 const specBody = $('#body');
 
@@ -166,3 +100,107 @@ f.onsubmit = async e => {
     s.textContent = 'Could not send via email. Please click "Send via WhatsApp Instead".';
   }
 };
+
+// ---- Motion: Lenis smooth scroll + GSAP ScrollTrigger ----
+// Scripts are loaded here, in order, from a backup CDN if the first one is blocked.
+const loadScript = src => new Promise((resolve, reject) => {
+  const s = document.createElement('script');
+  s.src = src;
+  s.onload = resolve;
+  s.onerror = reject;
+  document.head.appendChild(s);
+});
+const tryLoad = async (...srcs) => {
+  for (const src of srcs) {
+    try { await loadScript(src); return true; } catch (e) {}
+  }
+  return false;
+};
+
+async function boot() {
+  if (typeof gsap === 'undefined') {
+    await tryLoad(
+      'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js'
+    );
+  }
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger === 'undefined') {
+    await tryLoad(
+      'https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js',
+      'https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js'
+    );
+  }
+  if (typeof Lenis === 'undefined' && !reduce) {
+    await tryLoad(
+      'https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js',
+      'https://unpkg.com/lenis@1.1.18/dist/lenis.min.js'
+    );
+  }
+  initMotion();
+}
+
+function initMotion() {
+  if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined' || reduce) return;
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Smooth scrolling: Lenis driven by GSAP's ticker so both stay in sync
+  if (typeof Lenis !== 'undefined') {
+    lenis = new Lenis({ duration: 1.25, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(time => lenis.raf(time * 1000));
+    gsap.ticker.lagSmoothing(0);
+
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const id = a.getAttribute('href');
+      const target = id.length > 1 ? document.querySelector(id) : null;
+      if (!target) return;
+      e.preventDefault();
+      lenis.scrollTo(target, { offset: -56 });
+    }));
+  }
+
+  // Warm spotlight drifts as you scroll the page
+  gsap.to('.ambient-spot', {
+    x: '16vw',
+    y: '40vh',
+    ease: 'none',
+    scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 1 }
+  });
+
+  // Bubbles start hidden and pop in one after another as you scroll, left then right
+  $$('.seq-item').forEach(item => {
+    gsap.fromTo(item.querySelector('.seq-orb'),
+      { scale: 0.3, opacity: 0 },
+      {
+        scale: 1,
+        opacity: 1,
+        ease: 'back.out(1.6)',
+        scrollTrigger: { trigger: item, start: 'top 92%', end: 'top 60%', scrub: 0.6 }
+      }
+    );
+  });
+
+  // Scrubbed marquee dividers, sliding in opposite directions
+  $$('.marquee-track').forEach((m, i) => {
+    const from = i % 2 ? { xPercent: -50 } : { xPercent: 0 };
+    const to = i % 2 ? { xPercent: 0 } : { xPercent: -50 };
+    gsap.fromTo(m, from, {
+      ...to,
+      ease: 'none',
+      scrollTrigger: { trigger: m.parentElement, start: 'top bottom', end: 'bottom top', scrub: true }
+    });
+  });
+
+  // Editorial reveals
+  gsap.utils.toArray('.roman-item, .prod-row').forEach(el => {
+    gsap.from(el, {
+      opacity: 0,
+      y: 40,
+      duration: 1,
+      ease: 'power3.out',
+      scrollTrigger: { trigger: el, start: 'top 88%' }
+    });
+  });
+}
+
+boot();
