@@ -115,6 +115,25 @@ $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
   else glideTo(target);
 }));
 
+// ---- Highlight the top-bar link for the section on screen (desktop and mobile) ----
+{
+  const links = $$('.site-header nav a[href^="#"]');
+  const sectionFor = href => document.querySelector(href === '#top' ? '#tavern' : href);
+  const pairs = links.map(l => ({ link: l, el: sectionFor(l.getAttribute('href')) })).filter(p => p.el);
+  const setOn = link => links.forEach(l => l.classList.toggle('on', l === link));
+  if ('IntersectionObserver' in window && pairs.length) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          const hit = pairs.find(p => p.el === e.target);
+          if (hit) setOn(hit.link);
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    pairs.forEach(p => io.observe(p.el));
+  }
+}
+
 // ---- Product specification modal ----
 const specModal = $('#d');
 const specBody = $('#body');
