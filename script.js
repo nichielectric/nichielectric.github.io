@@ -17,6 +17,8 @@ const setK = k => {
   document.documentElement.dataset.k = k;
   pill.textContent = k + 'K';
   $$('.temp-opt').forEach(o => o.classList.toggle('on', o.dataset.k === k));
+  // Swap the tavern photo to the matching light colour
+  $$('.tv-stack img').forEach(i => i.classList.toggle('on', i.dataset.k === k));
   try { localStorage.setItem('k', k); } catch (e) {}
 };
 let savedK;

@@ -453,6 +453,8 @@ dd { margin: 0; }
 /* Without motion (no GSAP or reduced motion) show the room already lit */
 .tavern.static .tv-dark { opacity: 0; }
 .tavern.static .tv-photo { transform: none; }
+.tv-stack img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.tv-stack img.on { opacity: 1; }
 .tavern.static .tv-lamp { opacity: 1; }
 .tavern.static .tv-lamp::after { background: #1a120b; }
 .tavern.static .tv-lamp { opacity: 1; }
