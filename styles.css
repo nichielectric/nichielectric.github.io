@@ -53,7 +53,7 @@ img { display: block; max-width: 100%; }
   color: var(--a);
 }
 
-/* SUBTLE SCROLL-LINKED SPOTLIGHT */
+/* SCROLL-LINKED SPOTLIGHT */
 .ambient-spot {
   position: fixed;
   top: -100px;
@@ -61,7 +61,7 @@ img { display: block; max-width: 100%; }
   width: 720px;
   height: 480px;
   transform: translate3d(-50%, 0, 0);
-  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--a) 18%, transparent) 0%, transparent 70%);
+  background: radial-gradient(ellipse at center, color-mix(in srgb, var(--a) 22%, transparent) 0%, transparent 70%);
   filter: blur(60px);
   pointer-events: none;
   z-index: 0;
@@ -140,15 +140,13 @@ header, main, footer { position: relative; z-index: 1; }
   text-transform: uppercase;
 }
 
-/* KIM GORDON SCROLL-POP PROJECT BUBBLE FIELD */
+/* KIM GORDON SCROLL-POP PROJECT BUBBLES (NEVER HIDDEN AT 0) */
 .bubble-field {
   padding: 85px 0 110px;
   border-bottom: 1px solid var(--line);
 }
 
-.field-header {
-  margin-bottom: 3.5rem;
-}
+.field-header { margin-bottom: 3.5rem; }
 
 .bubble-canvas {
   display: grid;
@@ -157,7 +155,6 @@ header, main, footer { position: relative; z-index: 1; }
   align-items: start;
 }
 
-/* Each Project Bubble starts scaled down & pops open with spring bounce on scroll */
 .project-bubble {
   appearance: none;
   background: transparent;
@@ -166,32 +163,25 @@ header, main, footer { position: relative; z-index: 1; }
   color: var(--fg);
   text-align: left;
   cursor: pointer;
-  opacity: 0;
-  transform: scale(0.72) translateY(55px);
-  transition:
-    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.34, 1.45, 0.64, 1);
-  will-change: transform, opacity;
-}
-
-.project-bubble.popped {
   opacity: 1;
-  transform: scale(1) translateY(0);
+  transform: scale(0.92);
+  transform-origin: center center;
+  will-change: transform, opacity;
 }
 
 .bubble-media {
   position: relative;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 26px;
   border: 1px solid var(--line);
   margin-bottom: 0.9rem;
   box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.35s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: border-color 0.35s ease, box-shadow 0.4s ease;
 }
 
 .project-bubble:hover .bubble-media {
   border-color: var(--a);
-  transform: translateY(-4px);
+  box-shadow: 0 28px 64px color-mix(in srgb, var(--a) 22%, rgba(0, 0, 0, 0.6));
 }
 
 .bubble-media img {
@@ -199,16 +189,16 @@ header, main, footer { position: relative; z-index: 1; }
   object-fit: cover;
   transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.project-bubble:hover .bubble-media img { transform: scale(1.05); }
+.project-bubble:hover .bubble-media img { transform: scale(1.06); }
 
 .bubble-pill {
   position: absolute;
-  right: 0.9rem;
-  bottom: 0.9rem;
-  padding: 0.38rem 0.85rem;
+  right: 1rem;
+  bottom: 1rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 99px;
-  background: rgba(12, 12, 11, 0.84);
-  border: 1px solid rgba(244, 241, 234, 0.22);
+  background: rgba(12, 12, 11, 0.86);
+  border: 1px solid rgba(244, 241, 234, 0.24);
   color: #f4f1ea;
   font-size: 0.72rem;
   letter-spacing: 0.08em;
@@ -227,20 +217,19 @@ header, main, footer { position: relative; z-index: 1; }
 .bubble-meta h3 { font-size: 1.7rem; margin: 0 0 0.15rem; }
 .bubble-meta p { margin: 0; font-size: 0.84rem; color: var(--mut); }
 
-/* Asymmetric Editorial Placement across the 12-column canvas */
 .pb-1 { grid-column: 1 / 7; }
 .pb-1 img { aspect-ratio: 4 / 3; }
 
-.pb-2 { grid-column: 8 / 13; margin-top: 6rem; }
-.pb-2 img { aspect-ratio: 4 / 4; }
+.pb-2 { grid-column: 8 / 13; margin-top: 5rem; }
+.pb-2 img { aspect-ratio: 1 / 1; }
 
 .pb-3 { grid-column: 2 / 7; margin-top: 1rem; }
 .pb-3 img { aspect-ratio: 16 / 11; }
 
-.pb-4 { grid-column: 7 / 13; margin-top: 4.5rem; }
+.pb-4 { grid-column: 7 / 13; margin-top: 4rem; }
 .pb-4 img { aspect-ratio: 16 / 10; }
 
-.pb-5 { grid-column: 4 / 10; margin-top: 2rem; }
+.pb-5 { grid-column: 4 / 10; margin-top: 1.5rem; }
 .pb-5 img { aspect-ratio: 16 / 9; }
 
 /* SCROLL-SCRUBBED MARQUEE */
@@ -448,5 +437,4 @@ dd { margin: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; animation: none !important; }
-  .project-bubble { opacity: 1; transform: none; }
 }
