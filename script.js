@@ -4,20 +4,16 @@ const $$ = s => document.querySelectorAll(s);
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
-// Smooth momentum scroll (Vensa One feel)
+let lenis = null;
 if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  const lenis = new Lenis({ duration: 1.15, smoothWheel: true });
-  const raf = time => { lenis.raf(time); requestAnimationFrame(raf); };
-  requestAnimationFrame(raf);
+  lenis = new Lenis({ duration: 1.2, smoothWheel: true });
 }
 
-// Hero subtle zoom settle
-requestAnimationFrame(() => $('.hero')?.classList.add('is-ready'));
-
-// Ambient light temperature toggle (2700K Warm / 4000K Neutral)
 const setK = k => {
   document.documentElement.dataset.k = k;
   $('#k').textContent = k + 'K';
+  const beamK = $('#beam-k');
+  if (beamK) beamK.textContent = k + 'K';
   try { localStorage.setItem('k', k); } catch (e) {}
 };
 let savedK;
@@ -25,7 +21,6 @@ try { savedK = localStorage.getItem('k'); } catch (e) {}
 setK(savedK || '2700');
 $('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '4000' : '2700');
 
-// Chetwoods-adapted kinetic headline
 const lines = [
   'Lighting designed to create atmosphere and delight.',
   'Light that shapes architecture and emotion.',
@@ -43,50 +38,122 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-// Pinned Scroll Showcase (01 / 03 Spaces)
+const stickyCol = $('.sticky-col');
+if (stickyCol) {
+  const stage = document.createElement('div');
+  stage.className = 'beam-stage';
+  stage.setAttribute('aria-hidden', 'true');
+  stage.innerHTML = `
+    <div class="beam-cone"></div>
+    <span class="beam-meta">Fixture: <strong id="beam-name">Downlights</strong></span>
+    <span class="beam-meta">Optics: <strong id="beam-opt">15°–60°</strong> · <strong id="beam-k">${document.documentElement.dataset.k || '2700'}K</strong></span>
+  `;
+  const lead = stickyCol.querySelector('.lead');
+  stickyCol.insertBefore(stage, lead);
+}
+
+const heroEl = $('.hero');
 const trackEl = $('.spaces-track');
 const copies = $$('.space-copy');
 const frames = $$('.visual-frame');
 const dots = $$('.dot');
-let activeStep = 0;
+const rows = $$('.index-row');
+const beamSpreads = [0.55, 1.0, 0.85, 1.15, 0.95, 0.6, 0.35, 0.9, 0.7, 0.5];
+let activeStep = -1;
+let activeRow = -1;
 
 function setStep(idx) {
   if (idx === activeStep) return;
   activeStep = idx;
   $('#sp-idx').textContent = String(idx + 1).padStart(2, '0');
   copies.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-  frames.forEach((el, i) => el.classList.toggle('is-active', i === idx));
   dots.forEach((el, i) => el.classList.toggle('is-active', i === idx));
 }
 
-function onScrollSpaces() {
-  if (!trackEl || window.innerWidth <= 900) return;
-  const rect = trackEl.getBoundingClientRect();
-  const scrollable = trackEl.offsetHeight - window.innerHeight;
-  if (scrollable <= 0) return;
-  const progress = Math.min(Math.max(-rect.top / scrollable, 0), 0.999);
-  setStep(Math.floor(progress * 3));
+function setActiveRow(idx) {
+  if (idx === activeRow || !rows[idx]) return;
+  activeRow = idx;
+  rows.forEach((r, i) => r.classList.toggle('is-focused', i === idx));
+  const r = rows[idx];
+  const nameEl = $('#beam-name');
+  const optEl = $('#beam-opt');
+  if (nameEl) nameEl.textContent = r.dataset.name;
+  if (optEl) optEl.textContent = r.dataset.beam || 'Architectural Switchgear';
+  document.documentElement.style.setProperty('--beam-spread', beamSpreads[idx] || 0.7);
 }
-window.addEventListener('scroll', onScrollSpaces, { passive: true });
+
+function updateScrollAnimations(time) {
+  if (lenis && time) lenis.raf(time);
+
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  if (docH > 0) {
+    document.documentElement.style.setProperty('--scroll-total', Math.min(Math.max(window.scrollY / docH, 0), 1).toFixed(4));
+  }
+
+  if (heroEl) {
+    const hRect = heroEl.getBoundingClientRect();
+    const heroP = Math.min(Math.max(-hRect.top / Math.max(heroEl.offsetHeight * 0.85, 1), 0), 1);
+    heroEl.style.setProperty('--hero-p', heroP.toFixed(4));
+  }
+
+  if (trackEl && window.innerWidth > 900) {
+    const rect = trackEl.getBoundingClientRect();
+    const scrollable = trackEl.offsetHeight - window.innerHeight;
+    if (scrollable > 0) {
+      const p = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+      trackEl.style.setProperty('--sp-progress', p.toFixed(4));
+
+      const wipe1 = Math.min(Math.max((p - 0.18) / 0.34, 0), 1);
+      const wipe2 = Math.min(Math.max((p - 0.55) / 0.33, 0), 1);
+      trackEl.style.setProperty('--wipe-1', wipe1.toFixed(4));
+      trackEl.style.setProperty('--wipe-2', wipe2.toFixed(4));
+
+      if (frames[0]) frames[0].style.setProperty('--zoom', Math.min(p / 0.45, 1).toFixed(4));
+      if (frames[1]) frames[1].style.setProperty('--zoom', wipe1.toFixed(4));
+      if (frames[2]) frames[2].style.setProperty('--zoom', wipe2.toFixed(4));
+
+      const step = wipe2 > 0.45 ? 2 : wipe1 > 0.45 ? 1 : 0;
+      setStep(step);
+    }
+  } else {
+    setStep(0);
+  }
+
+  const midY = window.innerHeight * 0.52;
+  let closestIdx = 0;
+  let closestDist = Infinity;
+  rows.forEach((row, idx) => {
+    const r = row.getBoundingClientRect();
+    const dist = Math.abs(r.top + r.height / 2 - midY);
+    if (dist < closestDist) {
+      closestDist = dist;
+      closestIdx = idx;
+    }
+  });
+  if (closestDist < window.innerHeight * 0.5) setActiveRow(closestIdx);
+
+  requestAnimationFrame(updateScrollAnimations);
+}
+requestAnimationFrame(updateScrollAnimations);
 
 dots.forEach(dot => {
   dot.onclick = () => {
     const idx = Number(dot.dataset.jump);
     const scrollable = trackEl.offsetHeight - window.innerHeight;
-    const targetY = trackEl.offsetTop + (idx / 3) * scrollable + 10;
-    window.scrollTo({ top: targetY, behavior: 'smooth' });
+    const offsets = [0, 0.48, 0.86];
+    const targetY = trackEl.offsetTop + offsets[idx] * scrollable;
+    if (lenis) lenis.scrollTo(targetY);
+    else window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 });
 
-// Enter the Space button
 let entered = false;
 $('#enter').onclick = () => {
   if (!entered) { entered = true; track('space_entered', { method: 'hero_cta' }); }
-  $('#spaces').scrollIntoView({ behavior: 'smooth' });
+  if (lenis) lenis.scrollTo('#spaces');
+  else $('#spaces').scrollIntoView({ behavior: 'smooth' });
 };
 
-// Project & Product Lightbox Drawer
-// TODO: confirm every atmosphere, CCT, CRI and fixture note against real project records
 const P = {
   asiam: [
     'As I Am, Bukit Bintang',
@@ -135,8 +202,8 @@ $$('[data-p]').forEach(el => {
   };
 });
 
-// Product specification drawer
-$$('.index-row').forEach(row => {
+rows.forEach((row, idx) => {
+  row.onmouseenter = () => setActiveRow(idx);
   row.onclick = () => {
     const n = row.dataset.name;
     const isSwitch = !row.dataset.beam;
@@ -159,7 +226,6 @@ $$('.index-row').forEach(row => {
 $('#x').onclick = () => $('#d').close();
 $('#d').onclick = e => { if (e.target.id === 'd') e.target.close(); };
 
-// Analytics event tracking
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
@@ -170,7 +236,6 @@ document.addEventListener('click', e => {
   }
 });
 
-// Formspree + WhatsApp submission
 const f = $('#f');
 const openWA = m => window.open('https://wa.me/60162069971?text=' + encodeURIComponent(m), '_blank', 'noopener');
 
