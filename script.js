@@ -15,21 +15,20 @@ try { savedK = localStorage.getItem('k'); } catch (e) {}
 setK(savedK || '2700');
 $('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '4000' : '2700');
 
-// Kinetic headline
-const lines = [
-  'Lighting designed to create atmosphere and delight.',
-  'We shape environments designed to evoke emotion.',
-  'Architectural lighting consultancy · Kuala Lumpur · Since 2007.'
-];
-if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  let i = 0, n = 0, d = 1;
-  (function typeLoop() {
-    n += d;
-    $('#type').textContent = lines[i].slice(0, n);
-    let wait = d > 0 ? 45 : 20;
-    if (n === lines[i].length) { d = -1; wait = 2500; }
-    else if (n === 0) { d = 1; i = (i + 1) % lines.length; }
-    setTimeout(typeLoop, wait);
+// Typewriter headline: types letter by letter once, then stops
+const headline = 'Lighting designed to create atmosphere and delight.';
+const typeEl = $('#type');
+if (typeEl && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  typeEl.textContent = '';
+  let n = 0;
+  (function typeOnce() {
+    n++;
+    typeEl.textContent = headline.slice(0, n);
+    if (n < headline.length) {
+      setTimeout(typeOnce, 45);
+    } else {
+      document.querySelector('.hero-title').classList.add('typed-done');
+    }
   })();
 }
 
