@@ -4,16 +4,16 @@ const $$ = s => document.querySelectorAll(s);
 window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
+// Smooth momentum scroll (Lenis)
 let lenis = null;
 if (window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  lenis = new Lenis({ duration: 1.2, smoothWheel: true });
+  lenis = new Lenis({ duration: 1.15, smoothWheel: true });
 }
 
+// Ambient light temperature toggle (2700K Warm Gold / 4000K Architectural Cool)
 const setK = k => {
   document.documentElement.dataset.k = k;
   $('#k').textContent = k + 'K';
-  const beamK = $('#beam-k');
-  if (beamK) beamK.textContent = k + 'K';
   try { localStorage.setItem('k', k); } catch (e) {}
 };
 let savedK;
@@ -21,9 +21,10 @@ try { savedK = localStorage.getItem('k'); } catch (e) {}
 setK(savedK || '2700');
 $('#k').onclick = () => setK(document.documentElement.dataset.k === '2700' ? '4000' : '2700');
 
+// Kinetic headline
 const lines = [
   'Lighting designed to create atmosphere and delight.',
-  'Light that shapes architecture and emotion.',
+  'We shape environments designed to evoke emotion.',
   'Architectural lighting consultancy · Kuala Lumpur · Since 2007.'
 ];
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -38,122 +39,42 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-const stickyCol = $('.sticky-col');
-if (stickyCol) {
-  const stage = document.createElement('div');
-  stage.className = 'beam-stage';
-  stage.setAttribute('aria-hidden', 'true');
-  stage.innerHTML = `
-    <div class="beam-cone"></div>
-    <span class="beam-meta">Fixture: <strong id="beam-name">Downlights</strong></span>
-    <span class="beam-meta">Optics: <strong id="beam-opt">15°–60°</strong> · <strong id="beam-k">${document.documentElement.dataset.k || '2700'}K</strong></span>
-  `;
-  const lead = stickyCol.querySelector('.lead');
-  stickyCol.insertBefore(stage, lead);
-}
-
-const heroEl = $('.hero');
-const trackEl = $('.spaces-track');
-const copies = $$('.space-copy');
-const frames = $$('.visual-frame');
-const dots = $$('.dot');
-const rows = $$('.index-row');
-const beamSpreads = [0.55, 1.0, 0.85, 1.15, 0.95, 0.6, 0.35, 0.9, 0.7, 0.5];
-let activeStep = -1;
-let activeRow = -1;
-
-function setStep(idx) {
-  if (idx === activeStep) return;
-  activeStep = idx;
-  $('#sp-idx').textContent = String(idx + 1).padStart(2, '0');
-  copies.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-  dots.forEach((el, i) => el.classList.toggle('is-active', i === idx));
-}
-
-function setActiveRow(idx) {
-  if (idx === activeRow || !rows[idx]) return;
-  activeRow = idx;
-  rows.forEach((r, i) => r.classList.toggle('is-focused', i === idx));
-  const r = rows[idx];
-  const nameEl = $('#beam-name');
-  const optEl = $('#beam-opt');
-  if (nameEl) nameEl.textContent = r.dataset.name;
-  if (optEl) optEl.textContent = r.dataset.beam || 'Architectural Switchgear';
-  document.documentElement.style.setProperty('--beam-spread', beamSpreads[idx] || 0.7);
-}
-
-function updateScrollAnimations(time) {
+// Continuous Scroll Loop: Moves Spotlights + Drifts Floating Scatter Images
+const scatterItems = $$('.scatter-item');
+function animateScroll(time) {
   if (lenis && time) lenis.raf(time);
 
   const docH = document.documentElement.scrollHeight - window.innerHeight;
-  if (docH > 0) {
-    document.documentElement.style.setProperty('--scroll-total', Math.min(Math.max(window.scrollY / docH, 0), 1).toFixed(4));
+  const scrollP = docH > 0 ? Math.min(Math.max(window.scrollY / docH, 0), 1) : 0;
+  document.documentElement.style.setProperty('--scroll-p', scrollP.toFixed(4));
+
+  if (window.innerWidth > 900) {
+    scatterItems.forEach(item => {
+      const speed = parseFloat(item.dataset.speed || '0');
+      const rect = item.getBoundingClientRect();
+      const offsetFromCenter = rect.top + rect.height / 2 - window.innerHeight / 2;
+      item.style.setProperty('--drift', (offsetFromCenter * speed).toFixed(1) + 'px');
+    });
   }
 
-  if (heroEl) {
-    const hRect = heroEl.getBoundingClientRect();
-    const heroP = Math.min(Math.max(-hRect.top / Math.max(heroEl.offsetHeight * 0.85, 1), 0), 1);
-    heroEl.style.setProperty('--hero-p', heroP.toFixed(4));
-  }
-
-  if (trackEl && window.innerWidth > 900) {
-    const rect = trackEl.getBoundingClientRect();
-    const scrollable = trackEl.offsetHeight - window.innerHeight;
-    if (scrollable > 0) {
-      const p = Math.min(Math.max(-rect.top / scrollable, 0), 1);
-      trackEl.style.setProperty('--sp-progress', p.toFixed(4));
-
-      const wipe1 = Math.min(Math.max((p - 0.18) / 0.34, 0), 1);
-      const wipe2 = Math.min(Math.max((p - 0.55) / 0.33, 0), 1);
-      trackEl.style.setProperty('--wipe-1', wipe1.toFixed(4));
-      trackEl.style.setProperty('--wipe-2', wipe2.toFixed(4));
-
-      if (frames[0]) frames[0].style.setProperty('--zoom', Math.min(p / 0.45, 1).toFixed(4));
-      if (frames[1]) frames[1].style.setProperty('--zoom', wipe1.toFixed(4));
-      if (frames[2]) frames[2].style.setProperty('--zoom', wipe2.toFixed(4));
-
-      const step = wipe2 > 0.45 ? 2 : wipe1 > 0.45 ? 1 : 0;
-      setStep(step);
-    }
-  } else {
-    setStep(0);
-  }
-
-  const midY = window.innerHeight * 0.52;
-  let closestIdx = 0;
-  let closestDist = Infinity;
-  rows.forEach((row, idx) => {
-    const r = row.getBoundingClientRect();
-    const dist = Math.abs(r.top + r.height / 2 - midY);
-    if (dist < closestDist) {
-      closestDist = dist;
-      closestIdx = idx;
-    }
-  });
-  if (closestDist < window.innerHeight * 0.5) setActiveRow(closestIdx);
-
-  requestAnimationFrame(updateScrollAnimations);
+  requestAnimationFrame(animateScroll);
 }
-requestAnimationFrame(updateScrollAnimations);
+requestAnimationFrame(animateScroll);
 
-dots.forEach(dot => {
-  dot.onclick = () => {
-    const idx = Number(dot.dataset.jump);
-    const scrollable = trackEl.offsetHeight - window.innerHeight;
-    const offsets = [0, 0.48, 0.86];
-    const targetY = trackEl.offsetTop + offsets[idx] * scrollable;
-    if (lenis) lenis.scrollTo(targetY);
-    else window.scrollTo({ top: targetY, behavior: 'smooth' });
+// Smooth anchor scrolling
+$$('a[href^="#"]').forEach(a => {
+  a.onclick = e => {
+    const id = a.getAttribute('href');
+    const target = $(id);
+    if (!target) return;
+    e.preventDefault();
+    if (id === '#spaces') track('space_entered', { method: 'anchor_click' });
+    if (lenis) lenis.scrollTo(target);
+    else target.scrollIntoView({ behavior: 'smooth' });
   };
 });
 
-let entered = false;
-$('#enter').onclick = () => {
-  if (!entered) { entered = true; track('space_entered', { method: 'hero_cta' }); }
-  if (lenis) lenis.scrollTo('#spaces');
-  else $('#spaces').scrollIntoView({ behavior: 'smooth' });
-};
-
+// Project & Product Lightbox Drawer
 const P = {
   asiam: [
     'As I Am, Bukit Bintang',
@@ -202,8 +123,7 @@ $$('[data-p]').forEach(el => {
   };
 });
 
-rows.forEach((row, idx) => {
-  row.onmouseenter = () => setActiveRow(idx);
+$$('.index-row').forEach(row => {
   row.onclick = () => {
     const n = row.dataset.name;
     const isSwitch = !row.dataset.beam;
@@ -226,6 +146,7 @@ rows.forEach((row, idx) => {
 $('#x').onclick = () => $('#d').close();
 $('#d').onclick = e => { if (e.target.id === 'd') e.target.close(); };
 
+// Analytics & Form
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
   if (!a) return;
