@@ -39,21 +39,8 @@ if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   })();
 }
 
-// KIM GORDON POP-UP BUBBLE OBSERVER (Each bubble pops in as you scroll down to it)
+// Continuous Scroll-Driven Pop-Up Bubbles + Marquees + Spotlight
 const projectBubbles = $$('.project-bubble');
-const bubbleObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('popped');
-    } else if (entry.boundingClientRect.top > 0) {
-      // Re-arms if user scrolls back up above the bubble so it pops again on re-scroll
-      entry.target.classList.remove('popped');
-    }
-  });
-}, { threshold: 0.18 });
-projectBubbles.forEach(b => bubbleObserver.observe(b));
-
-// Scroll-scrubbed marquee & subtle spotlight drift
 const marquees = $$('.marquee-inner');
 const spot = $('.ambient-spot');
 
@@ -61,8 +48,21 @@ function onRaf(time) {
   if (lenis && time) lenis.raf(time);
 
   const y = window.scrollY;
-  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const vh = window.innerHeight;
+  const docH = document.documentElement.scrollHeight - vh;
   const p = docH > 0 ? Math.min(Math.max(y / docH, 0), 1) : 0;
+
+  // Each project bubble dynamically inflates/pops forward as it enters the center of your viewport
+  projectBubbles.forEach((b, idx) => {
+    const r = b.getBoundingClientRect();
+    const center = r.top + r.height / 2;
+    const distFromMid = Math.abs(center - vh * 0.52);
+    const proximity = Math.max(0, 1 - distFromMid / (vh * 0.72));
+    const scale = 0.84 + proximity * 0.19; // 0.84 -> 1.03 pop as you scroll through
+    const liftY = (1 - proximity) * 28 * (idx % 2 === 0 ? 1 : -0.6);
+    b.style.transform = `translate3d(0, ${liftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+    b.style.opacity = (0.45 + proximity * 0.55).toFixed(2);
+  });
 
   if (spot) {
     spot.style.transform = `translate3d(calc(-50% + ${(Math.sin(p * 3.14) * 16).toFixed(1)}vw), ${(p * 42).toFixed(1)}vh, 0)`;
