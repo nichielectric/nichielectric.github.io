@@ -11,6 +11,9 @@
 :root[data-k="3000"] {
   --bg: #15100a; --bg-alt: #1f180f; --fg: #f8f0e4; --mut: #b7a68e; --a: #ffb26f; --line: rgba(248, 240, 228, 0.13);
 }
+:root[data-k="3500"] {
+  --bg: #130f0b; --bg-alt: #1d1812; --fg: #f7f2ea; --mut: #b0a293; --a: #ffc18e; --line: rgba(247, 242, 234, 0.13);
+}
 :root[data-k="4000"] {
   --bg: #100e0c; --bg-alt: #1a1714; --fg: #f7f4ee; --mut: #aca79d; --a: #ffcfa6; --line: rgba(247, 244, 238, 0.13);
 }

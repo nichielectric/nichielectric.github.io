@@ -8,7 +8,7 @@ window.dataLayer = window.dataLayer || [];
 const track = (n, p = {}) => dataLayer.push({ event: n, ...p });
 
 // ---- Colour temperature guide (values from the light temperature chart) ----
-const TEMPS = ['2700', '3000', '4000', '5000', '6500'];
+const TEMPS = ['2700', '3000', '3500', '4000', '5000', '6500'];
 const pill = $('#k');
 const panel = $('#temp-panel');
 const guide = $('#temp-guide');
