@@ -1,24 +1,24 @@
-/* COLOUR TEMPERATURE THEMES (guide from the light temperature chart) */
+/* COLOUR TEMPERATURE THEMES: accents sampled from the colour temperature chart swatches */
 :root {
-  --bg: #0c0c0b;
-  --bg-alt: #131210;
+  --bg: #0e0b08;
+  --bg-alt: #171310;
   --fg: #f4f1ea;
-  --mut: #999489;
-  --a: #d4a359;
+  --mut: #a39a8c;
+  --a: #fea757; /* 2700K swatch */
   --line: rgba(244, 241, 234, 0.12);
   color-scheme: dark;
 }
 :root[data-k="3000"] {
-  --bg: #0d0d0c; --bg-alt: #141311; --fg: #f6f2ea; --mut: #9a958b; --a: #e0b87c; --line: rgba(246, 242, 234, 0.12);
+  --bg: #0d0b09; --bg-alt: #15120e; --fg: #f6f2ea; --mut: #a09684; --a: #ffb26f; --line: rgba(246, 242, 234, 0.12);
 }
 :root[data-k="4000"] {
-  --bg: #0f0f0e; --bg-alt: #161614; --fg: #f7f4ee; --mut: #9c988f; --a: #efe4d0; --line: rgba(247, 244, 238, 0.12);
+  --bg: #0d0c0b; --bg-alt: #161412; --fg: #f7f4ee; --mut: #9f9a90; --a: #ffcfa6; --line: rgba(247, 244, 238, 0.12);
 }
 :root[data-k="5000"] {
-  --bg: #0e1013; --bg-alt: #15181d; --fg: #f3f6fa; --mut: #959ca8; --a: #e6eef8; --line: rgba(243, 246, 250, 0.13);
+  --bg: #0b0c0e; --bg-alt: #13151a; --fg: #f3f6fa; --mut: #959ca8; --a: #ffe5ce; --line: rgba(243, 246, 250, 0.13);
 }
 :root[data-k="6500"] {
-  --bg: #0c1016; --bg-alt: #121821; --fg: #eef4fb; --mut: #8f9bab; --a: #c9dcf0; --line: rgba(238, 244, 251, 0.13);
+  --bg: #0a0c10; --bg-alt: #111620; --fg: #eef4fb; --mut: #8f9bab; --a: #fffefa; --line: rgba(238, 244, 251, 0.13);
 }
 
 * { box-sizing: border-box; }
