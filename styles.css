@@ -1,24 +1,24 @@
-/* COLOUR TEMPERATURE THEMES: accents sampled from the colour temperature chart swatches */
+/* COLOUR TEMPERATURE THEMES: accents from the colour temperature chart swatches; each step tints the dark page */
 :root {
-  --bg: #0e0b08;
-  --bg-alt: #171310;
-  --fg: #f4f1ea;
-  --mut: #a39a8c;
+  --bg: #1a0f06;
+  --bg-alt: #24160b;
+  --fg: #fbefe2;
+  --mut: #bfa68a;
   --a: #fea757; /* 2700K swatch */
-  --line: rgba(244, 241, 234, 0.12);
+  --line: rgba(251, 239, 226, 0.14);
   color-scheme: dark;
 }
 :root[data-k="3000"] {
-  --bg: #0d0b09; --bg-alt: #15120e; --fg: #f6f2ea; --mut: #a09684; --a: #ffb26f; --line: rgba(246, 242, 234, 0.12);
+  --bg: #15100a; --bg-alt: #1f180f; --fg: #f8f0e4; --mut: #b7a68e; --a: #ffb26f; --line: rgba(248, 240, 228, 0.13);
 }
 :root[data-k="4000"] {
-  --bg: #0d0c0b; --bg-alt: #161412; --fg: #f7f4ee; --mut: #9f9a90; --a: #ffcfa6; --line: rgba(247, 244, 238, 0.12);
+  --bg: #100e0c; --bg-alt: #1a1714; --fg: #f7f4ee; --mut: #aca79d; --a: #ffcfa6; --line: rgba(247, 244, 238, 0.13);
 }
 :root[data-k="5000"] {
-  --bg: #0b0c0e; --bg-alt: #13151a; --fg: #f3f6fa; --mut: #959ca8; --a: #ffe5ce; --line: rgba(243, 246, 250, 0.13);
+  --bg: #0c0f14; --bg-alt: #141a22; --fg: #eef4fb; --mut: #98a6b8; --a: #ffe5ce; --line: rgba(238, 244, 251, 0.13);
 }
 :root[data-k="6500"] {
-  --bg: #0a0c10; --bg-alt: #111620; --fg: #eef4fb; --mut: #8f9bab; --a: #fffefa; --line: rgba(238, 244, 251, 0.13);
+  --bg: #080d16; --bg-alt: #101827; --fg: #e8f0fb; --mut: #8d9fb8; --a: #fffefa; --line: rgba(232, 240, 251, 0.14);
 }
 
 * { box-sizing: border-box; }
