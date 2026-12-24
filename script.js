@@ -417,3 +417,40 @@ function startEmbers() {
 
 startEmbers();
 boot();
+
+// Click a bubble to open its photo full size in a lightbox
+(function () {
+  const orbs = document.querySelectorAll('.seq-orb');
+  if (!orbs.length) return;
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  box.setAttribute('aria-label', 'Full size photo');
+  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><img alt="">';
+  document.body.appendChild(box);
+  const big = box.querySelector('img');
+  const closeBox = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
+  const openBox = (img) => {
+    big.src = img.currentSrc || img.src;
+    big.alt = img.alt;
+    box.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    box.querySelector('.lb-x').focus();
+  };
+  orbs.forEach(orb => {
+    const img = orb.querySelector('img');
+    if (!img) return;
+    orb.tabIndex = 0;
+    orb.setAttribute('role', 'button');
+    orb.setAttribute('aria-label', 'Open full size: ' + img.alt);
+    orb.addEventListener('click', () => openBox(img));
+    orb.addEventListener('keydown', e => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(img); }
+    });
+  });
+  box.addEventListener('click', e => {
+    if (e.target === box || e.target.classList.contains('lb-x')) closeBox();
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
+})();

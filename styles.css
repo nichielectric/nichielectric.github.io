@@ -506,3 +506,11 @@ dd { margin: 0; }
   .seq-orb { animation: none; }
   #type::after { animation: none; }
 }
+
+/* Bubble lightbox: click a bubble to see its photo full size */
+.seq-orb { cursor: zoom-in; }
+.seq-orb:focus-visible { outline: 2px solid var(--a); outline-offset: 4px; }
+.lightbox { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 4vh 4vw; background: rgba(8, 7, 6, 0.92); opacity: 0; pointer-events: none; transition: opacity 0.35s ease; }
+.lightbox.open { opacity: 1; pointer-events: auto; }
+.lightbox img { max-width: 100%; max-height: 92vh; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
+.lb-x { position: absolute; top: 1.2rem; right: 1.4rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--fg); font-size: 1.6rem; line-height: 1; cursor: pointer; }
