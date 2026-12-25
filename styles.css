@@ -519,3 +519,7 @@ dd { margin: 0; }
 .lightbox.open { opacity: 1; pointer-events: auto; }
 .lightbox img { max-width: 100%; max-height: 92vh; object-fit: contain; border-radius: 6px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.6); }
 .lb-x { position: absolute; top: 1.2rem; right: 1.4rem; width: 44px; height: 44px; border-radius: 50%; border: 1px solid var(--line); background: none; color: var(--fg); font-size: 1.6rem; line-height: 1; cursor: pointer; }
+
+/* Placeholder bubble for a project whose photo is still to come */
+.orb-placeholder { display: flex; align-items: center; justify-content: center; background: radial-gradient(circle at 40% 35%, var(--bg-alt), var(--bg)); border: 1px dashed color-mix(in srgb, var(--a) 45%, transparent); cursor: default; }
+.orb-placeholder span { font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--mut); text-align: center; padding: 1rem; }
