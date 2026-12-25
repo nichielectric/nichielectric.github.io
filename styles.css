@@ -322,7 +322,8 @@ header, main, footer { position: relative; z-index: 1; }
   border: 1px solid var(--a);
   box-shadow: 0 30px 70px rgba(0, 0, 0, 0.45);
 }
-.story-box .story-text { color: var(--fg); opacity: 0.88; }
+.story-box .story-text { color: var(--fg); opacity: 0.88; font-size: clamp(1rem, 1.25vw, 1.2rem); line-height: 1.65; max-width: 46rem; }
+.story-box .eyebrow { margin: 0; }
 .story-text { margin: 0; max-width: 62rem; color: var(--fg); opacity: 0.88; font-size: clamp(1.3rem, 2vw, 1.8rem); line-height: 1.5; }
 .story-block.right .story-text { margin-left: auto; }
 .story-text strong { color: var(--fg); font-weight: 500; }
