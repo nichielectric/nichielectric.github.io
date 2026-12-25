@@ -54,7 +54,8 @@ document.addEventListener('keydown', e => {
 });
 
 // ---- Typewriter headline: types once, with a short pause at each space ----
-const headline = 'Lighting designed to create an atmosphere of quiet luxury';
+const HEADLINE_EN = 'Lighting designed to create an atmosphere of quiet luxury';
+let headline = HEADLINE_EN;
 const heroTitle = $('.hero-title');
 const typeEl = $('#type');
 if (reduce) {
@@ -418,7 +419,7 @@ function startEmbers() {
 startEmbers();
 boot();
 
-// Click a bubble to open its photo full size in a lightbox
+// Click a bubble to open its photo full size, or a map when there is no photo yet
 (function () {
   const orbs = document.querySelectorAll('.seq-orb');
   if (!orbs.length) return;
@@ -426,31 +427,327 @@ boot();
   box.className = 'lightbox';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
-  box.setAttribute('aria-label', 'Full size photo');
-  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><img alt="">';
+  box.setAttribute('aria-label', 'Full size view');
+  box.innerHTML = '<button class="lb-x" type="button" aria-label="Close">&times;</button><img alt=""><iframe class="lb-map" hidden loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
   document.body.appendChild(box);
   const big = box.querySelector('img');
-  const closeBox = () => { box.classList.remove('open'); document.body.style.overflow = ''; };
-  const openBox = (img) => {
-    big.src = img.currentSrc || img.src;
-    big.alt = img.alt;
-    box.classList.add('open');
-    document.body.style.overflow = 'hidden';
-    box.querySelector('.lb-x').focus();
+  const map = box.querySelector('.lb-map');
+  const show = () => { box.classList.add('open'); document.body.style.overflow = 'hidden'; box.querySelector('.lb-x').focus(); };
+  const closeBox = () => { box.classList.remove('open'); map.removeAttribute('src'); document.body.style.overflow = ''; };
+  const openPhoto = (img) => {
+    map.hidden = true; big.hidden = false;
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    show();
+  };
+  const openMap = (orb) => {
+    const [lat, lng] = orb.dataset.map.split(',');
+    big.hidden = true; map.hidden = false;
+    map.title = orb.getAttribute('aria-label') || 'Map';
+    map.src = 'https://www.google.com/maps?q=' + lat + ',' + lng + '&z=17&output=embed';
+    show();
   };
   orbs.forEach(orb => {
     const img = orb.querySelector('img');
-    if (!img) return;
+    if (!img && !orb.dataset.map) return;
     orb.tabIndex = 0;
     orb.setAttribute('role', 'button');
-    orb.setAttribute('aria-label', 'Open full size: ' + img.alt);
-    orb.addEventListener('click', () => openBox(img));
-    orb.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBox(img); }
-    });
+    if (img) orb.setAttribute('aria-label', 'Open full size: ' + img.alt);
+    const open = () => (img ? openPhoto(img) : openMap(orb));
+    orb.addEventListener('click', open);
+    orb.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
-  box.addEventListener('click', e => {
-    if (e.target === box || e.target.classList.contains('lb-x')) closeBox();
-  });
+  box.addEventListener('click', e => { if (e.target === box || e.target.classList.contains('lb-x')) closeBox(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBox(); });
 })();
+
+// ---- Language: English, Bahasa Malaysia and Chinese ----
+const I18N = {
+ "ms": {
+  "Our sites": "Laman sesama",
+  "Choose light colour temperature": "Pilih suhu warna cahaya",
+  "Sections": "Bahagian",
+  "Home": "Laman Utama",
+  "About": "Tentang Kami",
+  "Contact": "Hubungi",
+  "Choose your light colour temperature": "Pilih suhu warna cahaya anda",
+  "Light colour temperature": "Suhu warna cahaya",
+  "Lower numbers feel warmer and cosier. Higher numbers feel cooler and crisper.": "Nombor yang rendah terasa lebih hangat dan selesa. Nombor yang tinggi terasa lebih sejuk dan tajam.",
+  "2700K Warm White": "2700K Putih Hangat",
+  "Bedroom": "Bilik tidur",
+  "3000K Soft White": "3000K Putih Lembut",
+  "Living room": "Ruang tamu",
+  "3500K Warm Neutral": "3500K Neutral Hangat",
+  "Dining room": "Ruang makan",
+  "4000K Neutral White": "4000K Putih Neutral",
+  "Kitchen": "Dapur",
+  "5000K Daylight": "5000K Cahaya Siang",
+  "Home office": "Pejabat rumah",
+  "6500K Cool Daylight": "6500K Cahaya Siang Sejuk",
+  "Garage": "Garaj",
+  "A dark restaurant, opening as you scroll": "Sebuah restoran gelap, dibuka semasa anda skrol",
+  "Scroll to open the room": "Skrol untuk membuka ruang",
+  "Nichi Electric · Kuala Lumpur · Since 2007": "Nichi Electric · Kuala Lumpur · Sejak 2007",
+  "Lighting designed to create an atmosphere of quiet luxury": "Pencahayaan direka untuk mencipta suasana kemewahan yang tenang",
+  "Scroll down to pop open each illuminated space ↓": "Skrol ke bawah untuk membuka setiap ruang yang bercahaya ↓",
+  "Our clients": "Pelanggan kami",
+  "These are some of the businesses we have lit. Tap any photo to see it larger.": "Inilah antara perniagaan yang telah kami terangi. Ketik mana-mana foto untuk melihatnya lebih besar.",
+  "Yo-Chi, The Exchange TRX: show on map": "Yo-Chi, The Exchange TRX: tunjuk di peta",
+  "Photo coming soon": "Foto akan datang",
+  "Tap to see on map": "Ketik untuk lihat di peta",
+  "The Exchange TRX, Kuala Lumpur": "The Exchange TRX, Kuala Lumpur",
+  "Bukit Bintang, Kuala Lumpur": "Bukit Bintang, Kuala Lumpur",
+  "Merdeka 118, Kuala Lumpur": "Merdeka 118, Kuala Lumpur",
+  "Mont Kiara, Kuala Lumpur": "Mont Kiara, Kuala Lumpur",
+  "Our Story": "Cerita Kami",
+  "Even the best interior looks flat if the lighting is wrong.": "Walaupun ruang yang terbaik akan kelihatan hambar jika pencahayaannya salah.",
+  "Nearly two decades later, we still run things the same way:": "Hampir dua dekad kemudian, kami masih menjalankan perkara dengan cara yang sama:",
+  "we care more about how your space looks when the lights switch on than making a quick sale.": "kami lebih mengutamakan rupa ruang anda apabila lampu dihidupkan daripada membuat jualan cepat.",
+  "If a fixture won’t work for your ceiling height or mood, we’ll tell you straight.": "Jika sesebuah lampu tidak sesuai dengan ketinggian siling atau suasana anda, kami akan memberitahu anda dengan jujur.",
+  "Lighting we genuinely stand behind.": "Pencahayaan yang benar-benar kami yakini.",
+  "Alongside our sister company, EBS Home Concept, we deliver lighting schemes and switches that we genuinely stand behind.": "Bersama syarikat adik kami, EBS Home Concept, kami menyediakan skim pencahayaan dan suis yang benar-benar kami yakini.",
+  "For designers and contractors: IES photometric files, lux planning, DALI/Triac testing, on-site mockups, and trade pricing.": "Untuk pereka dan kontraktor: fail fotometrik IES, perancangan lux, ujian DALI/Triac, model contoh di tapak, dan harga perdagangan.",
+  "Request Trade Spec Pack →": "Minta Pek Spesifikasi Perdagangan →",
+  "Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination — Atmosphere — Craft —": "Perundingan — Pencahayaan — Suasana — Kraf — Perundingan — Pencahayaan — Suasana — Kraf —",
+  "Services": "Perkhidmatan",
+  "Design beyond aesthetics": "Reka bentuk melangkaui estetika",
+  "Lighting Design": "Reka Bentuk Pencahayaan",
+  "Beam angles, lux calculations, and warm-to-neutral layering tailored to ceiling heights and textures.": "Sudut alur cahaya, pengiraan lux, dan lapisan pencahayaan hangat hingga neutral yang disesuaikan dengan ketinggian siling dan tekstur.",
+  "Architectural Supply": "Bekalan Seni Bina",
+  "Curated high-CRI luminaires verified for DALI, 0-10V, and Triac dimming before site delivery.": "Lampu berindeks warna tinggi yang dipilih dan disahkan untuk pelarasan DALI, 0-10V dan Triac sebelum penghantaran ke tapak.",
+  "Switches & Controls": "Suis & Kawalan",
+  "Architectural switches and electrical accessories via our sister company, EBS Home Concept.": "Suis seni bina dan aksesori elektrik melalui syarikat adik kami, EBS Home Concept.",
+  "Architectural Range": "Julat Seni Bina",
+  "Fixtures & Controls": "Lampu & Kawalan",
+  "Request Full Catalogue (PDF)": "Minta Katalog Penuh (PDF)",
+  "Downlights": "Lampu Downlight",
+  "Best seller · Recessed, gimbal & trimless, 15°–60°": "Paling laris · Terbenam, gimbal & tanpa bingkai, 15°–60°",
+  "Pendant Lights": "Lampu Gantung",
+  "Sculptural globes and linear drops": "Glob berbentuk arca dan jatuhan linear",
+  "Wall Lights": "Lampu Dinding",
+  "Up-down sconces and wall washers, IP54/IP65": "Sconce atas-bawah dan lampu basuh dinding, IP54/IP65",
+  "Ceiling & Surface": "Siling & Permukaan",
+  "Flush and semi-flush minimal profiles": "Profil minimalis terbenam dan separa terbenam",
+  "Linear & Bar Lights": "Lampu Linear & Bar",
+  "Architectural extrusions and grazing bars": "Ekstrusi seni bina dan bar cahaya sisi",
+  "Track & Magnetic Systems": "Sistem Landasan & Magnet",
+  "Modular low-voltage architectural tracks": "Landasan seni bina voltan rendah modular",
+  "Spotlights": "Lampu Sorot",
+  "High-CRI accent and gallery fixtures": "Lampu aksen dan galeri berindeks warna tinggi",
+  "Bollard & Pathway": "Bolad & Laluan",
+  "Outdoor landscape, IP65": "Landskap luar, IP65",
+  "Outdoor & Landscape": "Luar & Landskap",
+  "In-ground uplights and facade floodlights, IP65": "Lampu tanam dan lampu sorot fasad, IP65",
+  "Switches & Accessories": "Suis & Aksesori",
+  "Architectural switches via sister company EBS Home Concept": "Suis seni bina melalui syarikat adik EBS Home Concept",
+  "Custom Made": "Dibuat Mengikut Pesanan",
+  "Tell us about your space": "Ceritakan tentang ruang anda",
+  "Discuss on WhatsApp": "Bincang di WhatsApp",
+  "Name": "Nama",
+  "Your name": "Nama anda",
+  "Email": "E-mel",
+  "Phone": "Telefon",
+  "What do you need?": "Apa yang anda perlukan?",
+  "Custom fixture": "Lampu tersuai",
+  "Custom luminaire or shade": "Lampu atau lampu shed tersuai",
+  "Backlit panel or feature": "Panel atau elemen berlampu belakang",
+  "Something else": "Lain-lain",
+  "Colour temperature": "Suhu warna",
+  "Describe your idea": "Huraikan idea anda",
+  "Size, where it goes, the look you want...": "Saiz, lokasi pemasangan, rupa yang diingini...",
+  "Send Custom Enquiry": "Hantar Pertanyaan Tersuai",
+  "Let's Get Started": "Mari Mulakan",
+  "Visit our showroom": "Lawati bilik pameran kami",
+  "Share your floor plan, architectural drawings, or project timeline with our Sri Hartamas consultancy team.": "Kongsikan pelan lantai, lukisan seni bina, atau jadual projek anda dengan pasukan perunding Sri Hartamas kami.",
+  "Nichi Electric showroom location map": "Peta lokasi bilik pameran Nichi Electric",
+  "Book a Lighting Demo": "Tempah Demonstrasi Pencahayaan",
+  "Get Directions": "Dapatkan Arah",
+  "Inquiry Role": "Peranan",
+  "Homeowner": "Pemilik rumah",
+  "Interior Designer / Architect": "Pereka Dalaman / Arkitek",
+  "M&E Contractor": "Kontraktor M&E",
+  "Commercial / F&B Owner": "Pemilik Komersial / F&B",
+  "Message": "Mesej",
+  "Tell us about your space...": "Ceritakan tentang ruang anda...",
+  "Send Enquiry": "Hantar Pertanyaan",
+  "Send via WhatsApp Instead": "Hantar melalui WhatsApp",
+  "Sitemap": "Peta laman",
+  "Spaces": "Ruang",
+  "Products": "Produk",
+  "Follow": "Ikuti",
+  "EBS Home Concept Instagram (": "Instagram EBS Home Concept (",
+  "Coming soon": "Akan datang",
+  "Showroom": "Bilik pameran",
+  "WhatsApp us": "WhatsApp kami",
+  "Close ×": "Tutup ×",
+  "Nichi Electric didn’t start with investors or a fancy showroom. It started with our founder, the eldest daughter in a working-class Chinese family with very little, working from a young age to help put food on the table and support her younger siblings.": "Nichi Electric tidak bermula dengan pelabur atau bilik pameran yang mewah. Ia bermula dengan pengasas kami, anak sulung dalam sebuah keluarga Cina kelas pekerja yang serba kekurangan, yang bekerja sejak muda untuk membantu menyediakan makanan di meja dan menyara adik-adiknya.",
+  "That grit took her from Malaysia to earning a business degree in Japan and studying in the UK, before bringing her back to Kuala Lumpur with a sharp eye for detail. She started out on dusty construction sites selling architectural switches, and quickly realized that even the best interior looks flat if the lighting is wrong. So in 2007, she founded Nichi Electric to fix that.": "Kegigihan itu membawanya dari Malaysia untuk memperoleh ijazah perniagaan di Jepun dan belajar di UK, sebelum kembali ke Kuala Lumpur dengan mata yang tajam terhadap perincian. Dia memulakan kerjaya di tapak pembinaan yang berdebu dengan menjual suis seni bina, dan dengan cepat menyedari bahawa walaupun ruang yang terbaik akan kelihatan hambar jika pencahayaannya salah. Maka pada 2007, dia mengasaskan Nichi Electric untuk",
+  "Have a fixture in mind that doesn’t exist off the shelf? Describe it below, and our Sri Hartamas team will come back to you with options.": "Ada lampu dalam fikiran yang tiada di pasaran? Terangkan di bawah, dan pasukan kami di Sri Hartamas akan menghubungi anda dengan pilihan.",
+  "Language": "Bahasa"
+ },
+ "zh": {
+  "Our sites": "旗下网站",
+  "Choose light colour temperature": "选择灯光色温",
+  "Sections": "页面导航",
+  "Home": "首页",
+  "About": "关于我们",
+  "Contact": "联系我们",
+  "Choose your light colour temperature": "选择您的灯光色温",
+  "Light colour temperature": "灯光色温",
+  "Lower numbers feel warmer and cosier. Higher numbers feel cooler and crisper.": "数字越低，光线越暖、越温馨；数字越高，光线越冷、越清晰。",
+  "2700K Warm White": "2700K 暖白",
+  "Bedroom": "卧室",
+  "3000K Soft White": "3000K 柔白",
+  "Living room": "客厅",
+  "3500K Warm Neutral": "3500K 暖中性",
+  "Dining room": "餐厅",
+  "4000K Neutral White": "4000K 中性白",
+  "Kitchen": "厨房",
+  "5000K Daylight": "5000K 日光",
+  "Home office": "家庭办公室",
+  "6500K Cool Daylight": "6500K 冷日光",
+  "Garage": "车库",
+  "A dark restaurant, opening as you scroll": "一家昏暗的餐厅，随滚动逐渐打开",
+  "Scroll to open the room": "向下滚动，打开房间",
+  "Nichi Electric · Kuala Lumpur · Since 2007": "Nichi Electric · 吉隆坡 · 2007年创立",
+  "Lighting designed to create an atmosphere of quiet luxury": "以光营造静谧奢华氛围的灯光设计",
+  "Scroll down to pop open each illuminated space ↓": "向下滚动，逐一展开每个灯光空间 ↓",
+  "Our clients": "我们的客户",
+  "These are some of the businesses we have lit. Tap any photo to see it larger.": "以下是我们曾为其打造灯光的部分客户。点击任意照片可放大查看。",
+  "Yo-Chi, The Exchange TRX: show on map": "Yo-Chi，The Exchange TRX：在地图上查看",
+  "Photo coming soon": "照片即将上线",
+  "Tap to see on map": "点击在地图上查看",
+  "The Exchange TRX, Kuala Lumpur": "The Exchange TRX，吉隆坡",
+  "Bukit Bintang, Kuala Lumpur": "Bukit Bintang，吉隆坡",
+  "Merdeka 118, Kuala Lumpur": "Merdeka 118，吉隆坡",
+  "Mont Kiara, Kuala Lumpur": "Mont Kiara，吉隆坡",
+  "Our Story": "我们的故事",
+  "Even the best interior looks flat if the lighting is wrong.": "若灯光不对，再好的室内设计也会显得平淡。",
+  "Nearly two decades later, we still run things the same way:": "近二十年过去，我们依然秉持同样的做法：",
+  "we care more about how your space looks when the lights switch on than making a quick sale.": "我们更在意灯光亮起时您的空间看起来如何，而不是快速成交。",
+  "If a fixture won’t work for your ceiling height or mood, we’ll tell you straight.": "如果某款灯具不适合您的层高或氛围，我们会坦白告诉您。",
+  "Lighting we genuinely stand behind.": "我们真正力挺的灯光。",
+  "Alongside our sister company, EBS Home Concept, we deliver lighting schemes and switches that we genuinely stand behind.": "我们与姊妹公司 EBS Home Concept 携手，提供我们真正认可的灯光方案与开关产品。",
+  "For designers and contractors: IES photometric files, lux planning, DALI/Triac testing, on-site mockups, and trade pricing.": "面向设计师与承包商：提供 IES 光度文件、照度规划、DALI/Triac 测试、现场样板及批发价格。",
+  "Request Trade Spec Pack →": "索取行业规格资料包 →",
+  "Consultancy — Illumination — Atmosphere — Craft — Consultancy — Illumination — Atmosphere — Craft —": "咨询 — 照明 — 氛围 — 工艺 — 咨询 — 照明 — 氛围 — 工艺 —",
+  "Services": "服务",
+  "Design beyond aesthetics": "超越美学的设计",
+  "Lighting Design": "灯光设计",
+  "Beam angles, lux calculations, and warm-to-neutral layering tailored to ceiling heights and textures.": "根据层高与材质量身定制的光束角、照度计算及暖到中性的分层布光。",
+  "Architectural Supply": "建筑照明供应",
+  "Curated high-CRI luminaires verified for DALI, 0-10V, and Triac dimming before site delivery.": "精选高显色指数灯具，在送达现场前已验证 DALI、0-10V 与 Triac 调光兼容性。",
+  "Switches & Controls": "开关与控制",
+  "Architectural switches and electrical accessories via our sister company, EBS Home Concept.": "建筑风格开关与电气配件，由我们的姊妹公司 EBS Home Concept 提供。",
+  "Architectural Range": "建筑产品系列",
+  "Fixtures & Controls": "灯具与控制",
+  "Request Full Catalogue (PDF)": "索取完整产品目录（PDF）",
+  "Downlights": "筒灯",
+  "Best seller · Recessed, gimbal & trimless, 15°–60°": "热销 · 嵌入式、万向式与无边框，15°–60°",
+  "Pendant Lights": "吊灯",
+  "Sculptural globes and linear drops": "雕塑感球形与线性吊灯",
+  "Wall Lights": "壁灯",
+  "Up-down sconces and wall washers, IP54/IP65": "上下投射壁灯与洗墙灯，IP54/IP65",
+  "Ceiling & Surface": "吸顶与明装",
+  "Flush and semi-flush minimal profiles": "简约的嵌入式与半嵌入式款式",
+  "Linear & Bar Lights": "线形与灯条",
+  "Architectural extrusions and grazing bars": "建筑型材与掠射灯条",
+  "Track & Magnetic Systems": "轨道与磁吸系统",
+  "Modular low-voltage architectural tracks": "模块化低压建筑轨道",
+  "Spotlights": "射灯",
+  "High-CRI accent and gallery fixtures": "高显色指数的重点照明与展陈灯具",
+  "Bollard & Pathway": "庭院柱灯与步道灯",
+  "Outdoor landscape, IP65": "户外景观，IP65",
+  "Outdoor & Landscape": "户外与景观",
+  "In-ground uplights and facade floodlights, IP65": "地埋上照灯与立面泛光灯，IP65",
+  "Switches & Accessories": "开关与配件",
+  "Architectural switches via sister company EBS Home Concept": "建筑开关，由姊妹公司 EBS Home Concept 提供",
+  "Custom Made": "定制设计",
+  "Tell us about your space": "告诉我们您的空间",
+  "Discuss on WhatsApp": "通过 WhatsApp 洽谈",
+  "Name": "姓名",
+  "Your name": "您的姓名",
+  "Email": "电邮",
+  "Phone": "电话",
+  "What do you need?": "您需要什么？",
+  "Custom fixture": "定制灯具",
+  "Custom luminaire or shade": "定制灯具或灯罩",
+  "Backlit panel or feature": "背光面板或装饰灯带",
+  "Something else": "其他",
+  "Colour temperature": "色温",
+  "Describe your idea": "描述您的想法",
+  "Size, where it goes, the look you want...": "尺寸、安装位置、期望的效果……",
+  "Send Custom Enquiry": "提交定制咨询",
+  "Let's Get Started": "开始咨询",
+  "Visit our showroom": "欢迎莅临展厅",
+  "Share your floor plan, architectural drawings, or project timeline with our Sri Hartamas consultancy team.": "请与我们位于 Sri Hartamas 的顾问团队分享您的平面图、建筑图纸或项目时间表。",
+  "Nichi Electric showroom location map": "Nichi Electric 展厅位置地图",
+  "Book a Lighting Demo": "预约灯光演示",
+  "Get Directions": "查看路线",
+  "Inquiry Role": "您的身份",
+  "Homeowner": "住宅业主",
+  "Interior Designer / Architect": "室内设计师 / 建筑师",
+  "M&E Contractor": "机电承包商",
+  "Commercial / F&B Owner": "商业 / 餐饮业主",
+  "Message": "留言",
+  "Tell us about your space...": "请告诉我们您的空间……",
+  "Send Enquiry": "提交咨询",
+  "Send via WhatsApp Instead": "改用 WhatsApp 发送",
+  "Sitemap": "网站导航",
+  "Spaces": "案例",
+  "Products": "产品",
+  "Follow": "关注我们",
+  "EBS Home Concept Instagram (": "EBS Home Concept Instagram（",
+  "Coming soon": "即将推出",
+  "Showroom": "展厅",
+  "WhatsApp us": "WhatsApp 咨询",
+  "Close ×": "关闭 ×",
+  "Nichi Electric didn’t start with investors or a fancy showroom. It started with our founder, the eldest daughter in a working-class Chinese family with very little, working from a young age to help put food on the table and support her younger siblings.": "Nichi Electric 并非始于投资人或华丽的展示厅，而是始于我们的创办人。她出身于一个工薪阶层华人家庭，家境清贫，是家中长女，年纪很小就开始工作，帮家里维持生计、照顾年幼的弟妹。",
+  "That grit took her from Malaysia to earning a business degree in Japan and studying in the UK, before bringing her back to Kuala Lumpur with a sharp eye for detail. She started out on dusty construction sites selling architectural switches, and quickly realized that even the best interior looks flat if the lighting is wrong. So in 2007, she founded Nichi Electric to fix that.": "这份韧劲带领她从马来西亚出发，赴日本攻读商学学位，并在英国进修，之后带着对细节的敏锐眼光回到吉隆坡。她最初在尘土飞扬的建筑工地上销售建筑用开关，很快便意识到：若灯光不对，再好的室内设计也会显得平淡。于是在2007年，她创办了 Nichi Electric，致力于",
+  "Have a fixture in mind that doesn’t exist off the shelf? Describe it below, and our Sri Hartamas team will come back to you with options.": "心中有一款市面上找不到的灯具？请在下方描述，我们位于 Sri Hartamas 的团队会为您提供方案。",
+  "Language": "语言"
+ }
+};
+let currentLang = 'en';
+const ORIG_TEXT = new WeakMap();
+const ORIG_ATTR = new WeakMap();
+const translate = (text, lang) => (I18N[lang] && I18N[lang][text] !== undefined ? I18N[lang][text] : text);
+
+// Typed headline: change the text now if it has finished typing, otherwise the typewriter uses the new text
+function setHeadline(text) {
+  headline = text;
+  if (heroTitle.classList.contains('typed-done')) typeEl.textContent = text;
+}
+
+function applyLang(lang) {
+  currentLang = lang;
+  document.documentElement.lang = lang === 'zh' ? 'zh-Hans' : lang;
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  const nodes = [];
+  while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const parent = node.parentElement;
+    if (!parent || parent.closest('script, style, noscript, #type')) return;
+    if (!ORIG_TEXT.has(node)) ORIG_TEXT.set(node, node.nodeValue);
+    const orig = ORIG_TEXT.get(node);
+    const key = orig.trim();
+    if (!key) return;
+    const i = orig.indexOf(key);
+    node.nodeValue = orig.slice(0, i) + translate(key, lang) + orig.slice(i + key.length);
+  });
+  ['placeholder', 'aria-label'].forEach(attr => {
+    document.querySelectorAll('[' + attr + ']').forEach(el => {
+      if (!ORIG_ATTR.has(el)) ORIG_ATTR.set(el, {});
+      const store = ORIG_ATTR.get(el);
+      if (store[attr] === undefined) store[attr] = el.getAttribute(attr);
+      el.setAttribute(attr, translate(store[attr], lang));
+    });
+  });
+  setHeadline(translate(HEADLINE_EN, lang));
+  $$('.lang button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+}
+
+$$('.lang button').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+let savedLang = 'en';
+try { savedLang = localStorage.getItem('lang') || 'en'; } catch (e) {}
+applyLang(['en', 'ms', 'zh'].includes(savedLang) ? savedLang : 'en');
