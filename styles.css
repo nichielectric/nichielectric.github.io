@@ -90,6 +90,7 @@ header, main, footer { position: relative; z-index: 1; }
 }
 
 .brand { display: flex; align-items: center; gap: 0.6rem; font-size: 1.25rem; color: var(--fg); }
+.brand img { width: 60px; height: 60px; flex-shrink: 0; }
 .site-header nav.sites { display: flex; gap: 1.4rem; font-size: 0.78rem; letter-spacing: 0.05em; }
 .site-header nav.sites a { color: var(--fg); opacity: 0.78; transition: opacity 0.2s, color 0.2s; }
 .site-header nav.sites a:hover { opacity: 1; color: var(--a); }
@@ -481,6 +482,7 @@ dd { margin: 0; }
 
 /* MOBILE */
 @media (max-width: 860px) {
+  .brand img { width: 46px; height: 46px; }
   .site-header { flex-wrap: wrap; }
   .site-header nav.sites { order: 3; width: 100%; justify-content: space-between; font-size: 0.68rem; gap: 0.6rem; }
   /* Phone side bar: a clear solid panel so it doesn't blend into the page */
